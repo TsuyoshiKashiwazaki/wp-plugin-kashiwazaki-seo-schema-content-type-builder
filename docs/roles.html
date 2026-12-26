@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>著者・発行者 - Kashiwazaki SEO Schema Content Type Builder マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Schema Builder</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="schema-settings.html">出力するページ</a></li>
+        <li class="active"><a href="roles.html">著者・発行者</a></li>
+        <li><a href="persons.html">人物プロフィール</a></li>
+        <li><a href="types.html">タイプ別の設定</a></li>
+        <li><a href="breadcrumb.html">パンくずリスト</a></li>
+        <li><a href="preview.html">出力の確認</a></li>
+        <li><a href="other.html">その他</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>著者・発行者</h1>
+
+    <p class="lead">記事を書いた人（著者）、サイトを運営している会社や団体（発行者）、費用を出している会社や人（スポンサー）を決めるタブです。</p>
+
+    <p>ここで決めた内容は、「出力するページ」で選んだすべてのページで使われます。Article だけ著者を変えたいときなどは、<a href="types.html">タイプ別の設定</a>で分けられます。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/20-roles-overview.png" alt="著者・発行者・スポンサーの 3 つに分かれた画面" class="lightbox-trigger">
+        <figcaption>著者・発行者・スポンサーを、上から順に決めます</figcaption>
+    </figure>
+
+    <figure class="infographic">
+        <img src="images/infographics/roles.png" alt="記事と、著者・発行者・スポンサーの関係">
+        <figcaption>記事に関わる 3 つの役割</figcaption>
+    </figure>
+
+    <h2>画面の地図</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:26%;">場所</th>
+                <th>だれのことか</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>著者（author）</td>
+                <td>記事やページを書いた人・組織です。</td>
+            </tr>
+            <tr>
+                <td>発行者（publisher）</td>
+                <td>このサイトを運営している組織・会社・人です。</td>
+            </tr>
+            <tr>
+                <td>スポンサー（sponsor）</td>
+                <td>費用を出して支えている組織・会社・人です。いないときは「出力しない」のままにします。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>最初の値は、3 つとも「出力しない」です。「出力するページ」のタブで「おすすめの設定を入れる」を押すと、著者は記事の投稿者、発行者はこのサイトになります（もう選んであるときは、変えません。前に入れた組織の名前・URL・ロゴが欄に残っているときは、それを使います）。</p>
+
+    <p>見出しの横や、項目の名前の下にある英字（author・publisher など）は、出力されるコードの中での名前です。</p>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>一覧ページ（CollectionPage・ProfilePage）に入るのは、発行者だけです。著者とスポンサーは入りません。</p>
+    </div>
+
+    <h2>種類を選ぶ</h2>
+
+    <p>著者・発行者・スポンサーのそれぞれで、最初に「種類」を選びます。選んだ種類に合わせて、下に入力欄が出ます。</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:24%;">選択肢</th>
+                <th>選ぶとどうなるか</th>
+                <th>向いている場合</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>出力しない</td>
+                <td>この役割は、出力しません。</td>
+                <td>スポンサーがいない、など</td>
+            </tr>
+            <tr>
+                <td>個人（Person）</td>
+                <td>人物を選ぶ欄が出ます。写真や肩書は「人物プロフィール」に入れた内容を使います。</td>
+                <td>名前を出して記事を書いている</td>
+            </tr>
+            <tr>
+                <td>組織（Organization）</td>
+                <td>名前・URL・ロゴなどの欄が出ます。</td>
+                <td>編集部・団体・メディアの名前で出している</td>
+            </tr>
+            <tr>
+                <td>会社（Corporation）</td>
+                <td>組織と同じ欄が出ます。会社として出力します。</td>
+                <td>株式会社などの名前で出している</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="callout callout-tip">
+        <div class="callout-title">おすすめ</div>
+        <p>著者は「個人」、発行者は「組織」か「会社」にするのが、よくある形です。</p>
+    </div>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>「組織」と「会社」を切り替えると、切り替えた先がまだ空のときだけ、入れてある内容が写ります。入れ直す必要はありません。</p>
+    </div>
+
+    <h2>個人を選んだとき</h2>
+
+    <p>「人物」の欄で、サイトに登録されているユーザーから選びます。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/22-roles-person.png" alt="著者の種類を個人にして、人物に田中 美咲を選んだところ" class="lightbox-trigger">
+        <figcaption>いつも同じ人を著者にするときは、その人を選びます</figcaption>
+    </figure>
+
+    <h3>人物</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:36%;">選択肢</th>
+                <th>選ぶとどうなるか</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>記事の投稿者（記事ごとに変わる）</td>
+                <td>著者だけで選べます。記事ごとに、その記事の投稿者が著者になります。</td>
+            </tr>
+            <tr>
+                <td>ユーザーの名前</td>
+                <td>どの記事でも、選んだ人になります。</td>
+            </tr>
+            <tr>
+                <td>選んでください</td>
+                <td>発行者とスポンサーの最初の値です。だれかを選ばないと保存できません。</td>
+            </tr>
+            <tr>
+                <td>もう登録されていない人</td>
+                <td>前に選んだ人が、いまのサイトに登録されていないときに出ます。選び直してください。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>名前には、ユーザーの「ブログ上の表示名」を使います。選べるのは、投稿できる人・公開した記事がある人と、あなた自身です。もう選んである人は、条件から外れても並びます。</p>
+
+    <h3>写真・肩書などを入れる</h3>
+
+    <p>人物の横のボタンです。押すと「人物プロフィール」のタブに移り、選んでいる人の欄が開きます。</p>
+
+    <h3>発行者・スポンサーの住所と電話番号</h3>
+
+    <p>「人物プロフィール」に住所か電話番号を入れてある人を、発行者かスポンサーに選ぶと出る欄です。「発行者にも出す」「スポンサーにも出す」にチェックを付けると、その人の住所と電話番号が、発行者・スポンサーにも出ます。最初は付いていません。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/26-roles-contact.png" alt="発行者の種類を個人にして人を選び、住所と電話番号のチェックが出たところ" class="lightbox-trigger">
+        <figcaption>チェックを付けたときだけ、発行者にも出ます</figcaption>
+    </figure>
+
+    <p>著者には、この欄は出ません。人物プロフィールに入れた住所と電話番号は、著者にはいつも出ます。</p>
+
+    <div class="callout callout-tip">
+        <div class="callout-title">おすすめ</div>
+        <p>書く人が 2 人以上いるサイトでは、「記事の投稿者（記事ごとに変わる）」にします。</p>
+    </div>
+
+    <h2>組織・会社を選んだとき</h2>
+
+    <h3>このサイトの名前・URL・ロゴを入れる</h3>
+
+    <p>名前が空のときに出るボタンです。押すと、サイトの名前・トップページの URL・サイトのロゴ（無いときはサイトアイコン）が入ります。すでに入れてある欄は変えません。</p>
+
+    <h3>名前（必須）</h3>
+
+    <p>読者に見せている名前です。ここが空のままだと保存できません。出力しないときは、種類を「出力しない」に戻します。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/23-roles-error.png" alt="発行者の名前が空のまま保存しようとして、赤い枠と説明が出たところ" class="lightbox-trigger">
+        <figcaption>名前が空のまま保存しようとしたとき</figcaption>
+    </figure>
+
+    <h3>サイトの URL</h3>
+
+    <p>その組織・会社の公式サイトの URL です。「example.com」のように入れると、保存したときに「https://」が付きます。「/about/」のように「/」から始めると、このサイトの URL になります。</p>
+
+    <h3>ロゴ画像</h3>
+
+    <p>「画像を選ぶ」を押すと、WordPress の画像の一覧が開きます。画像を選んで「この画像を使う」を押すと、欄に URL が入り、下に小さく表示されます。画像の URL を直接入れることもできます。画像として読み込めない URL を入れると、欄の下に「この URL の画像を表示できません。URL を確かめてください。」と出ます。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/24-roles-media.png" alt="画像を選ぶ画面で、ロゴの画像を選んだところ" class="lightbox-trigger">
+        <figcaption>画像を選んで「この画像を使う」を押します</figcaption>
+    </figure>
+
+    <p>「外す」を押すと、欄が空になります。画像そのものは消えません。</p>
+
+    <div class="callout callout-tip">
+        <div class="callout-title">おすすめ</div>
+        <p>112×112 ピクセル以上の画像を選びます。白い背景に置いても見える画像にしてください。</p>
+    </div>
+
+    <h2>くわしい情報</h2>
+
+    <p>「くわしい情報（住所・電話番号・代表者など）」を押すと、14 項目の入力欄が開きます。どれも任意です。何も入れていないときは「任意」、入れてあるときは「3 項目 入力済み」のように、横に数が出ます。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/21-roles-detail.png" alt="説明・正式名称・電話番号・住所などを入れたところ" class="lightbox-trigger">
+        <figcaption>入れた項目だけが出力されます</figcaption>
+    </figure>
+
+    <h3>名前と紹介</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:26%;">項目</th>
+                <th>入れるもの</th>
+                <th style="width:30%;">例</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>説明</td>
+                <td>どんな組織・会社かを 1〜2 文で書きます。</td>
+                <td>暮らしに役立つ記事を届けています。</td>
+            </tr>
+            <tr>
+                <td>正式名称</td>
+                <td>登記している名前です。「名前」と違うときだけ入れます。</td>
+                <td>株式会社サンプルメディア</td>
+            </tr>
+            <tr>
+                <td>SNS・公式ページの URL</td>
+                <td>同じ組織・会社だと分かるページの URL です。1 行に 1 つずつ、いくつでも入れられます。</td>
+                <td style="overflow-wrap:anywhere;">https://x.com/example</td>
+            </tr>
+            <tr>
+                <td>電話番号</td>
+                <td>国番号（日本は +81）から書きます。</td>
+                <td>+81-3-1234-5678</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>住所</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:26%;">項目</th>
+                <th>入れるもの</th>
+                <th style="width:30%;">例</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>郵便番号</td>
+                <td>所在地の郵便番号です。</td>
+                <td>100-0001</td>
+            </tr>
+            <tr>
+                <td>国</td>
+                <td>2 文字の国コードです。「日本」と入れても JP になります。</td>
+                <td>JP</td>
+            </tr>
+            <tr>
+                <td>都道府県</td>
+                <td>所在地の都道府県です。</td>
+                <td>東京都</td>
+            </tr>
+            <tr>
+                <td>市区町村</td>
+                <td>所在地の市区町村です。</td>
+                <td>千代田区</td>
+            </tr>
+            <tr>
+                <td>町名・番地・建物名</td>
+                <td>市区町村より後ろの住所です。</td>
+                <td>千代田 1-1 〇〇ビル 3F</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>会社の情報</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:26%;">項目</th>
+                <th>入れるもの</th>
+                <th style="width:30%;">例</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>設立日</td>
+                <td>年月日です。年だけ、年と月だけでも入れられます。「2020年4月1日」と入れても、保存すると「2020-04-01」になります。</td>
+                <td>2020-04-01</td>
+            </tr>
+            <tr>
+                <td>従業員数</td>
+                <td>人数を数字で入れます。幅があるときは「10-50」のように書きます。</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>代表者の名前</td>
+                <td>代表者を、この組織・会社で働く人として出力します。</td>
+                <td>山田 太郎</td>
+            </tr>
+            <tr>
+                <td>代表者の役職</td>
+                <td>「代表者の名前」を入れたときだけ出力します。</td>
+                <td>代表取締役</td>
+            </tr>
+            <tr>
+                <td>法人番号</td>
+                <td>日本の法人は、国税庁が公表している 13 桁の番号です。先頭の「T」やハイフンは、保存したときに外れます。</td>
+                <td>1234567890123</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>電話番号や住所は、ページの HTML にそのまま入り、だれでも見られます。公開してよい内容だけを入れてください。</p>
+    </div>
+
+    <h2>以前の画面で入れた内容が残っているとき</h2>
+
+    <p>前の版の画面では、写真や肩書を、著者や発行者の設定に直接入れられました。その内容が残っていると、人物の欄の下に「以前の画面で入れた次の内容を、人物プロフィールより優先して使っています。」と出て、いま使われている値が並びます（人物プロフィールから出る値と同じものは、並びません）。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/25-roles-old.png" alt="以前の画面で入れたプロフィールページの URL と肩書が並んでいるところ" class="lightbox-trigger">
+        <figcaption>以前の画面で入れた内容が残っているときだけ出ます</figcaption>
+    </figure>
+
+    <p>「人物プロフィール」の内容にそろえたいときは、「この内容を消して、人物プロフィールを使う」を押してから保存します。そのまま残しておいても、出力は前と変わりません。<a href="types.html">タイプ別の設定</a>で著者などを別にしているタイプがあるときは、そのタイプの欄にも同じ文が出ます。</p>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>著者を「記事の投稿者」にしているときは、「以前の画面で入れた次の写真を、すべての投稿者に使っています。」と出ます。写真を人ごとに分けたいときは、同じボタンで消します。</p>
+    </div>
+
+    <h3>前の版で入れた住所と電話番号</h3>
+
+    <p>住所と電話番号は、版を入れ替えただけでも、設定画面で保存しただけでも、ページに増えません。次のように扱います。</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:30%;">前の版で入れた場所</th>
+                <th>この版での扱い</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>著者の設定にだけ入れた</td>
+                <td>前の版では、ページに出ていませんでした。この版でも出さずに、「以前の画面で入れた次の内容は、ページに出していません。出すときは、「人物プロフィール」のタブに入れてください。」と出して、人物プロフィールと違う内容を並べます。いらないときは、「この内容を消す」を押してから保存します。</td>
+            </tr>
+            <tr>
+                <td>発行者・スポンサーの設定に入れた</td>
+                <td>前の版と同じように、発行者・スポンサーに出ます。</td>
+            </tr>
+            <tr>
+                <td>人物プロフィールとして保存した</td>
+                <td>前の版と同じように、著者に出ます。発行者・スポンサーには、上の「発行者にも出す」「スポンサーにも出す」にチェックを付けたときだけ出ます。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>この画面に出る文</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:48%;">文</th>
+                <th>意味と、すること</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>名前を入れてください。出力しないときは、種類を「出力しない」にします。</td>
+                <td>組織・会社の名前が空です。名前を入れるか、種類を「出力しない」にします。</td>
+            </tr>
+            <tr>
+                <td>人物を選んでください。出力しないときは、種類を「出力しない」にします。</td>
+                <td>発行者かスポンサーを「個人」にして、まだ人を選んでいません。</td>
+            </tr>
+            <tr>
+                <td>この人は、もう登録されていません。選び直してください。</td>
+                <td>選んだユーザーが削除されています。ほかの人を選びます。</td>
+            </tr>
+            <tr>
+                <td>URL は https:// から始まる形で入れてください。</td>
+                <td>URL として読めない文字が入っています。</td>
+            </tr>
+            <tr>
+                <td>画像の URL が正しくありません（ファイルの名前がありません）。</td>
+                <td>「https://example.com/2024/02/.png」のように、ファイルの名前が抜けている URL です。「画像を選ぶ」で選び直します。</td>
+            </tr>
+            <tr>
+                <td>この URL の画像を表示できません。URL を確かめてください。</td>
+                <td>入れた URL を、画像として読み込めませんでした。ファイルの名前がある URL なら、このままでも保存はできますが、画像が表示されない URL を出力することになります。「画像を選ぶ」で選び直すか、URL を直します。</td>
+            </tr>
+            <tr>
+                <td>日付は 2020-04-01 のように入れてください。</td>
+                <td>設立日が、日付として読めません。</td>
+            </tr>
+            <tr>
+                <td>人数は 50 または 10-50 のように、数字で入れてください。</td>
+                <td>従業員数を、人数として読み取れません。「1万人」のような書き方は使えないので、「10000」のように数字だけで入れます。</td>
+            </tr>
+            <tr>
+                <td>前に選んでいた人に使っていた内容は、このまま保存すると消えます。その人を選び直すと、元に戻ります。</td>
+                <td>人物をほかの人に変えたときに、前の人の、以前の画面で入れた内容が残っていると出ます。残したいときは、元の人を選び直します。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>よくある使い方</h2>
+
+    <h3>会社のサイトで、社員が記事を書いている</h3>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>著者の種類を「個人（Person）」、人物を「記事の投稿者（記事ごとに変わる）」にします。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>発行者の種類を「会社（Corporation）」にして、「このサイトの名前・URL・ロゴを入れる」を押し、名前を会社名に直します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>「人物プロフィール」で、書いている人の写真と肩書を入れます。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-body">
+            <p>「変更を保存」を押します。</p>
+        </div>
+    </div>
+
+    <h3>編集部の名前だけで記事を出している</h3>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>著者の種類を「組織（Organization）」にして、編集部の名前を入れます。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>発行者には、サイトを運営している会社や団体を入れます。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>「変更を保存」を押します。</p>
+        </div>
+    </div>
+
+    <nav class="page-nav">
+        <a href="schema-settings.html" class="prev">&laquo; 出力するページ</a>
+        <a href="persons.html" class="next">人物プロフィール &raquo;</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

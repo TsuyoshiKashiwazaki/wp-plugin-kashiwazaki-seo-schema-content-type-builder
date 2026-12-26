@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>スキーマ設定 - Kashiwazaki SEO Schema Content Type Builder マニュアル</title>
+    <title>出力するページ - Kashiwazaki SEO Schema Content Type Builder マニュアル</title>
     <link rel="stylesheet" href="css/style.css?v=1">
 </head>
 <body>
@@ -12,211 +12,577 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <h2 style="color:#fff;">Schema Builder</h2>
-        <span class="version">v1.0.3</span>
+        <span class="version">v1.0.4</span>
         <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
     </div>
     <ul>
         <li><a href="index.html">概要</a></li>
         <li><a href="setup.html">インストール・初期設定</a></li>
-        <li class="active"><a href="schema-settings.html">スキーマ設定</a></li>
+        <li class="active"><a href="schema-settings.html">出力するページ</a></li>
+        <li><a href="roles.html">著者・発行者</a></li>
+        <li><a href="persons.html">人物プロフィール</a></li>
+        <li><a href="types.html">タイプ別の設定</a></li>
+        <li><a href="breadcrumb.html">パンくずリスト</a></li>
+        <li><a href="preview.html">出力の確認</a></li>
+        <li><a href="other.html">その他</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
         <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
     </ul>
 </nav>
 
 <main class="content">
-    <h1>スキーマ設定</h1>
-    <p class="lead">投稿タイプごとのスキーマ設定、BreadcrumbListの出力、アーカイブページのスキーマ設定について解説します。</p>
+    <h1>出力するページ</h1>
 
-    <h2>投稿タイプ別スキーマ設定</h2>
+    <p class="lead">どの種類のページに、どのタイプの構造化データを出力するかを選ぶタブです。設定画面を開くと、最初に表示されます。</p>
 
-    <p>設定画面の「投稿タイプ設定」タブでは、WordPressに登録されている各投稿タイプに対して、個別にスキーマタイプと出力内容を設定できます。</p>
+    <p>上の表で投稿・固定ページ・カスタム投稿タイプを、下の表で一覧ページを選びます。選んだら、下の「変更を保存」を押します。</p>
 
     <figure class="screenshot">
-        <img src="images/screenshots/02-schema-detail.png" alt="スキーマ設定" class="lightbox-trigger">
-        <figcaption>構造化データの設定画面</figcaption>
+        <img src="images/screenshots/11-pages-recommended.png" alt="投稿・固定ページの表と、一覧ページの表で、タイプを選んだところ" class="lightbox-trigger">
+        <figcaption>ページの種類ごとに、出力するタイプを選びます</figcaption>
+    </figure>
+
+    <h2>画面の地図</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:26%;">場所</th>
+                <th>あるもの</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>いちばん上の案内</td>
+                <td>まだ何も選んでいないときだけ出ます。「おすすめの設定を入れる」のボタンがあります。</td>
+            </tr>
+            <tr>
+                <td>投稿・固定ページ</td>
+                <td>投稿、固定ページ、カスタム投稿タイプ（お知らせ・導入事例など）の表です。</td>
+            </tr>
+            <tr>
+                <td>一覧ページ</td>
+                <td>記事が並ぶページ（カテゴリー・タグ・投稿者・日付など）の表です。</td>
+            </tr>
+            <tr>
+                <td>まとめて変える欄</td>
+                <td>「出力しない」が 4 種類以上あるときに、表の上に出ます。</td>
+            </tr>
+            <tr>
+                <td>変更を保存</td>
+                <td>選んだ内容を保存します。横に、保存できたかどうかが出ます。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>項目の名前の横にある丸い「i」の印に、マウスを乗せるか、押すと、その項目の説明が出ます。ほかのタブでも同じです。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/15-pages-tip.png" alt="出力するタイプの横の i の印に、説明が出ているところ" class="lightbox-trigger">
+        <figcaption>「i」の印で、項目の説明が読めます</figcaption>
+    </figure>
+
+    <h2>最初の状態</h2>
+
+    <p>はじめて開いたときは、すべて「出力しない」になっています。上に「まだ、どのページにも出力していません。下の表で選ぶか、おすすめの設定から始めてください。」と出ます。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/10-pages-initial.png" alt="何も選んでいない、最初の画面" class="lightbox-trigger">
+        <figcaption>最初は、すべて「出力しない」です</figcaption>
+    </figure>
+
+    <p>「おすすめの設定を入れる」を押すと何が入るかは、<a href="setup.html">インストール・初期設定</a>で説明しています。この案内は、1 つでも出力するページを選ぶと消えます。</p>
+
+    <h2>投稿・固定ページ</h2>
+
+    <p>サイトにあるページの種類が、1 行に 1 つずつ並びます。</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:26%;">列</th>
+                <th>意味</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>ページの種類</td>
+                <td>管理画面で使われている名前です。横の灰色の文字は、WordPress の中での名前です（投稿なら post）。</td>
+            </tr>
+            <tr>
+                <td>公開中</td>
+                <td>公開しているページの数です。下書き・予約・非公開は数えません。</td>
+            </tr>
+            <tr>
+                <td>出力するタイプ</td>
+                <td>この種類のページに出力する構造化データを選びます。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>選べるタイプ</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:40%;">選択肢</th>
+                <th>選ぶとどうなるか</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>出力しない</td>
+                <td>この種類のページには、何も出力しません。最初の値です。</td>
+            </tr>
+            <tr>
+                <td>Article（コラム・解説などの記事）</td>
+                <td>記事として出力します。本文の先頭 5,000 文字も入れられます。</td>
+            </tr>
+            <tr>
+                <td>NewsArticle（ニュース・お知らせ）</td>
+                <td>ニュースの記事として出力します。</td>
+            </tr>
+            <tr>
+                <td>BlogPosting（ブログの記事）</td>
+                <td>ブログの記事として出力します。コメントの数も入れられます。</td>
+            </tr>
+            <tr>
+                <td>WebPage（記事ではないページ）</td>
+                <td>記事ではない、ふつうのページとして出力します。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <figure class="infographic">
+        <img src="images/infographics/page-types.png" alt="ページの中身と、選ぶタイプの対応">
+        <figcaption>ページの中身で、タイプを選びます</figcaption>
+    </figure>
+
+    <div class="callout callout-tip">
+        <div class="callout-title">おすすめ</div>
+        <p>迷ったら、記事は Article、記事でないページは WebPage にします。1 つの種類のページに選べるタイプは 1 つだけです。</p>
+    </div>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>商品・レシピ・求人・よくある質問などのタイプには対応していません。</p>
+    </div>
+
+    <h2>一覧ページ</h2>
+
+    <p>記事が並ぶページの種類が、1 行に 1 つずつ並びます。</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:40%;">行</th>
+                <th>どのページのことか</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>トップページ（新しい投稿の一覧）</td>
+                <td>トップページに新しい投稿を並べているサイトだけに出ます。</td>
+            </tr>
+            <tr>
+                <td>投稿ページ（ページの名前）</td>
+                <td>トップページを固定ページにして、「投稿ページ」を別に決めているサイトだけに出ます。</td>
+            </tr>
+            <tr>
+                <td>カテゴリーページ・タグページ</td>
+                <td>カテゴリーやタグを押したときに開く一覧です。</td>
+            </tr>
+            <tr>
+                <td>投稿者の一覧ページ</td>
+                <td>1 人の投稿者が書いた記事の一覧です。</td>
+            </tr>
+            <tr>
+                <td>日付の一覧ページ</td>
+                <td>年・月・日ごとの一覧です。</td>
+            </tr>
+            <tr>
+                <td>（分類の名前）の一覧ページ</td>
+                <td>テーマやプラグインで増やした分類の一覧です。</td>
+            </tr>
+            <tr>
+                <td>（投稿タイプの名前）の一覧ページ</td>
+                <td>お知らせなど、カスタム投稿タイプの一覧です。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/13-pages-archives.png" alt="一覧ページの表。投稿者の一覧ページだけ ProfilePage を選んでいる" class="lightbox-trigger">
+        <figcaption>投稿者の一覧ページだけ、ProfilePage も選べます</figcaption>
+    </figure>
+
+    <h3>選べるタイプ</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:40%;">選択肢</th>
+                <th>選ぶとどうなるか</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>出力しない</td>
+                <td>この一覧ページには、何も出力しません。最初の値です。</td>
+            </tr>
+            <tr>
+                <td>CollectionPage（記事の一覧）</td>
+                <td>ページに並んでいる記事の順番・題名・URL を伝えます。</td>
+            </tr>
+            <tr>
+                <td>ProfilePage（その人の紹介ページ）</td>
+                <td>投稿者の一覧ページだけで選べます。その人の名前・写真・肩書などと、書いた記事を伝えます。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>ProfilePage で伝える写真や肩書は、<a href="persons.html">人物プロフィール</a>に入れた内容です。写真を入れていない人は、写真を出力しません（Gravatar の絵は使いません）。</p>
+
+    <div class="callout callout-tip">
+        <div class="callout-title">おすすめ</div>
+        <p>投稿者の一覧ページに、その人の紹介文や写真を表示しているなら ProfilePage、記事が並んでいるだけなら CollectionPage が合います。</p>
+    </div>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>固定ページをトップページにしているときは、上の表の「固定ページ」のタイプがトップページにも使われます。</p>
+    </div>
+
+    <h2>まとめて変える</h2>
+
+    <p>「出力しない」になっている種類が 4 つ以上あるときは、表の上に「「出力しない」の 4 種類を、まとめて…に変える」の欄が出ます。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/12-pages-bulk.png" alt="出力しないの 4 種類を、まとめて Article に変える欄" class="lightbox-trigger">
+        <figcaption>「出力しない」が多いときだけ出る欄</figcaption>
     </figure>
 
     <div class="step">
         <span class="step-number">1</span>
         <div class="step-body">
-            <p>設定画面の「投稿タイプ設定」タブを開きます。登録されているすべての投稿タイプ（post、page、カスタム投稿タイプ）が一覧表示されます。</p>
+            <p>変えたいタイプを選びます。</p>
         </div>
     </div>
 
     <div class="step">
         <span class="step-number">2</span>
         <div class="step-body">
-            <p>各投稿タイプに対して、スキーマタイプ（Article、NewsArticle、BlogPosting、WebPage）をドロップダウンから選択します。</p>
+            <p>「に変える」を押します。「出力しない」になっている種類だけが変わります。ほかのタイプを選んである種類は変わりません。</p>
         </div>
     </div>
 
     <div class="step">
         <span class="step-number">3</span>
         <div class="step-body">
-            <p>出力するプロパティ（著者情報、公開日、更新日、画像など）を個別にON/OFFできます。</p>
+            <p>違うタイプにしたい種類があれば、表の中で選び直してから保存します。</p>
+        </div>
+    </div>
+
+    <h2>「いまは使われていません」と出る行</h2>
+
+    <p>前に選んだページの種類が、いまサイトに無いときは、名前の下に「いまは使われていません（プラグインやテーマを止めているときは、このまま残せます）」と出ます。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/14-pages-unregistered.png" alt="いまは使われていませんと書かれた行" class="lightbox-trigger">
+        <figcaption>プラグインを止めているあいだも、選んだ内容は残ります</figcaption>
+    </figure>
+
+    <p>そのプラグインやテーマをまた使うなら、そのままにしておきます。もう使わないなら「出力しない」にして保存すると、行が消えます。</p>
+
+    <h2>自動で入る内容</h2>
+
+    <p>タイプを選ぶと、次の内容が WordPress から自動で入ります。値が無い項目は、出力しません。</p>
+
+    <figure class="infographic">
+        <img src="images/infographics/output-map.png" alt="記事の画面の題名・画像・日付・投稿者・本文・カテゴリーとタグが、構造化データの項目になる">
+        <figcaption>記事のどこが、どの項目になるか</figcaption>
+    </figure>
+
+    <h3>どのタイプにも入るもの</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:32%;">内容</th>
+                <th>元になるもの</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>題名</td>
+                <td>記事やページの題名です。</td>
+            </tr>
+            <tr>
+                <td>説明</td>
+                <td>「抜粋」に書いた文です。抜粋が無いときは、本文の先頭 160 文字を使います。</td>
+            </tr>
+            <tr>
+                <td>画像</td>
+                <td>アイキャッチ画像です。無いときは、本文に入っている画像を 3 枚まで使います。</td>
+            </tr>
+            <tr>
+                <td>公開日・更新日</td>
+                <td>記事の公開日と更新日です。</td>
+            </tr>
+            <tr>
+                <td>著者・発行者・スポンサー</td>
+                <td><a href="roles.html">著者・発行者</a>のタブで決めた内容です。</td>
+            </tr>
+            <tr>
+                <td>URL・言語</td>
+                <td>ページの URL と、サイトの言語です。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>記事のタイプだけに入るもの</h3>
+
+    <p>Article・NewsArticle・BlogPosting に入ります。WebPage には入りません。</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:32%;">内容</th>
+                <th>元になるもの</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>記事の分野</td>
+                <td>記事の編集画面の<a href="types.html#post-section">「記事の分野」の欄</a>に入れた内容です。空のときは、カテゴリーの名前です。カテゴリーを使わないカスタム投稿タイプでは、その投稿タイプの分類（親子を作れるもの）の名前です。</td>
+            </tr>
+            <tr>
+                <td>キーワード</td>
+                <td>タグの名前です。タグを使わないカスタム投稿タイプでは、その投稿タイプの分類（親子を作れないもの）の名前です。</td>
+            </tr>
+            <tr>
+                <td>単語の数</td>
+                <td>本文から数えます。日本語は、続いている漢字・ひらがな・カタカナを、それぞれ 1 語と数えます。句読点と記号は数えません。</td>
+            </tr>
+            <tr>
+                <td>本文</td>
+                <td>Article だけに入ります。先頭の 5,000 文字までです。<a href="types.html">タイプ別の設定</a>で外せます。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>一覧ページ（CollectionPage）に入るもの</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:32%;">内容</th>
+                <th>元になるもの</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>ページの名前</td>
+                <td>カテゴリーやタグの名前、投稿者の名前、「2026年12月」のような日付です。トップページではサイトの名前です。ほかのプラグインが足した一覧では、上の「一覧ページ」の表に出ている名前です。</td>
+            </tr>
+            <tr>
+                <td>説明</td>
+                <td>カテゴリーなどの「説明」に書いた文です。投稿者の一覧ではその人の「プロフィール情報」、トップページではサイトの「キャッチフレーズ」を使います。1 ページ目だけに入ります。</td>
+            </tr>
+            <tr>
+                <td>記事の一覧</td>
+                <td>そのページに並んでいる公開中の記事の順番・題名・URL です。順番は、どのページも 1 から始まります。一覧が 1 ページに収まるときは、件数も入ります。</td>
+            </tr>
+            <tr>
+                <td>発行者</td>
+                <td>「著者・発行者」のタブで決めた発行者です。<a href="types.html">タイプ別の設定</a>で WebPage の発行者を別にしているときは、その内容です。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>投稿者の紹介ページ（ProfilePage）に入るもの</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:32%;">内容</th>
+                <th>元になるもの</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>名前・写真・肩書など</td>
+                <td><a href="persons.html">人物プロフィール</a>に入れた内容です。写真を入れていない人は、写真を出力しません。</td>
+            </tr>
+            <tr>
+                <td>説明</td>
+                <td>人物プロフィールの「紹介文」です。WordPress のユーザーの編集画面にある「プロフィール情報」は使いません。</td>
+            </tr>
+            <tr>
+                <td>書いた記事</td>
+                <td>そのページに並んでいる公開中の記事の、題名・URL・公開日です。順番と件数は入りません。</td>
+            </tr>
+            <tr>
+                <td>発行者</td>
+                <td>CollectionPage と同じです。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>出力の例</h3>
+
+    <p>投稿に Article を選び、著者の写真と発行者のロゴを入れたときの例です。値は見本です。入れていない項目は、出力しません。</p>
+
+    <pre><code>{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://example.com/structured-data/",
+    "headline": "構造化データの基本と始め方",
+    "description": "構造化データとは何か、どこから始めればよいかを、はじめての方に向けて説明します。",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://example.com/images/eyecatch.png",
+        "width": 1200,
+        "height": 675,
+        "name": "記事のアイキャッチ画像"
+    },
+    "datePublished": "2026-12-20T10:00:00+09:00",
+    "dateModified": "2026-12-20T10:00:00+09:00",
+    "author": {
+        "@type": "Person",
+        "name": "山田 太郎",
+        "url": "https://example.com/author/yamada/",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://example.com/images/portrait.png"
+        }
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "サンプルメディア",
+        "url": "https://example.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://example.com/images/logo.png"
+        },
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://example.com/images/logo.png"
+        }
+    },
+    "articleSection": "SEO",
+    "articleBody": "はじめての方に向けて、基本の考え方と手順をまとめました。\nまず確かめること\nいまの状態を書き出してから、できるところから 1 つずつ進めます。",
+    "wordCount": 28,
+    "keywords": "SEO, 構造化データ",
+    "url": "https://example.com/structured-data/",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://example.com/structured-data/"
+    },
+    "inLanguage": "ja"
+}</code></pre>
+
+    <h2>出力しないページ</h2>
+
+    <p>タイプを選んでいても、次のページには出力しません。</p>
+
+    <ul>
+        <li>下書き・予約・非公開のページ</li>
+        <li>パスワード付きのページ</li>
+        <li>検索結果のページ（カテゴリーなどの一覧の中を検索したときも同じです）</li>
+        <li>404（ページが見つからないとき）のページ</li>
+        <li>画像などのファイルを表示するためのページ</li>
+    </ul>
+
+    <h2>この画面に出る文</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:48%;">文</th>
+                <th>意味と、すること</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>まだ、どのページにも出力していません。下の表で選ぶか、おすすめの設定から始めてください。</td>
+                <td>すべて「出力しない」になっています。表で選ぶか、ボタンを押します。</td>
+            </tr>
+            <tr>
+                <td>おすすめの設定を入れました。「変更を保存」を押すと反映されます。</td>
+                <td>画面に入っただけで、まだ保存していません。内容を見てから保存します。</td>
+            </tr>
+            <tr>
+                <td>保存していない変更があります。</td>
+                <td>画面を変えたあと、まだ保存していません。このまま画面を閉じようとすると、ブラウザーが確認の窓を出します。</td>
+            </tr>
+            <tr>
+                <td>保存しています。</td>
+                <td>保存の途中です。終わるまで待ちます。</td>
+            </tr>
+            <tr>
+                <td>保存しました。そのあとに変えた内容は、まだ保存していません。</td>
+                <td>保存しているあいだに入力した内容は、まだ保存していません。もう一度「変更を保存」を押します。</td>
+            </tr>
+            <tr>
+                <td>保存しました。</td>
+                <td>保存できました。公開しているページに反映されます。キャッシュを使っているサイトでは、キャッシュを消すまで前の内容が出ることがあります。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>保存できなかったときに出る文は、<a href="troubleshooting.html">トラブルシューティング</a>にまとめています。</p>
+
+    <h2>よくある使い方</h2>
+
+    <h3>お知らせだけニュースとして出力する</h3>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>「お知らせ」の行で「NewsArticle（ニュース・お知らせ）」を選びます。</p>
         </div>
     </div>
 
     <div class="step">
-        <span class="step-number">4</span>
+        <span class="step-number">2</span>
         <div class="step-body">
-            <p>「保存」ボタンをクリックして設定を反映します。AJAXで非同期保存されるため、ページのリロードは不要です。</p>
+            <p>一覧ページの表の「お知らせの一覧ページ」で「CollectionPage（記事の一覧）」を選びます。</p>
         </div>
     </div>
 
-    <h3>推奨スキーマタイプの組み合わせ</h3>
-
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">投稿タイプ</th>
-                <th>推奨スキーマタイプ</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>投稿（post）</td>
-                <td>Article または BlogPosting（ブログサイトの場合）</td>
-            </tr>
-            <tr>
-                <td>固定ページ（page）</td>
-                <td>WebPage</td>
-            </tr>
-            <tr>
-                <td>ニュース系カスタム投稿タイプ</td>
-                <td>NewsArticle（Google News対応が必要な場合）</td>
-            </tr>
-            <tr>
-                <td>商品・サービスページ</td>
-                <td>WebPage</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="callout callout-tip">
-        <div class="callout-title">ヒント</div>
-        <p>NewsArticleスキーマを使用する場合、Googleはコンテンツがニュース性のあるものであることを期待します。通常のブログ記事にはArticleまたはBlogPostingを使用してください。</p>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>「変更を保存」を押し、「出力の確認」でお知らせの記事を 1 つ選んで確かめます。</p>
+        </div>
     </div>
 
-    <h2>BreadcrumbList設定</h2>
+    <h3>ほかのプラグインと重なる種類だけ止める</h3>
 
-    <p>「BreadcrumbList」タブでは、パンくずリストの構造化データ出力を設定できます。BreadcrumbListスキーマにより、検索結果にサイトの階層構造がパンくず形式で表示されます。</p>
-
-    <h3>BreadcrumbListの出力内容</h3>
-
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">設定項目</th>
-                <th>説明</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>BreadcrumbList出力</td>
-                <td>パンくずリスト構造化データの出力ON/OFF</td>
-            </tr>
-            <tr>
-                <td>ホーム名</td>
-                <td>パンくずの先頭に表示されるホームページの名称</td>
-            </tr>
-            <tr>
-                <td>カテゴリ階層</td>
-                <td>カテゴリの親子関係をパンくずに反映するかどうか</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <p>BreadcrumbList JSON-LD の出力例:</p>
-    <pre><code>{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://example.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "カテゴリ名",
-      "item": "https://example.com/category/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "記事タイトル",
-      "item": "https://example.com/post-slug/"
-    }
-  ]
-}</code></pre>
-
-    <div class="callout callout-warning">
-        <div class="callout-title">注意</div>
-        <p>他のプラグイン（パンくずプラグイン、SEOプラグインなど）がBreadcrumbListスキーマを出力している場合、JSON-LDが重複する可能性があります。重複を避けるため、他のプラグインのBreadcrumbList出力を無効にするか、本プラグインのBreadcrumbList出力をOFFにしてください。</p>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>「出力の確認」で、重なっているという知らせが出たページの種類を見ます。</p>
+        </div>
     </div>
 
-    <h2>アーカイブページ設定</h2>
-
-    <p>「アーカイブ設定」タブでは、カテゴリ・タグ・日付・著者などのアーカイブページに出力するスキーマを設定できます。</p>
-
-    <h3>アーカイブページのスキーマタイプ</h3>
-
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">アーカイブタイプ</th>
-                <th>出力されるスキーマ</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>カテゴリアーカイブ</td>
-                <td>CollectionPage</td>
-            </tr>
-            <tr>
-                <td>タグアーカイブ</td>
-                <td>CollectionPage</td>
-            </tr>
-            <tr>
-                <td>日付アーカイブ</td>
-                <td>CollectionPage</td>
-            </tr>
-            <tr>
-                <td>著者アーカイブ</td>
-                <td>ProfilePage</td>
-            </tr>
-            <tr>
-                <td>カスタム投稿タイプアーカイブ</td>
-                <td>CollectionPage</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="callout callout-note">
-        <div class="callout-title">補足</div>
-        <p>アーカイブページのスキーマは、ページ内に含まれる投稿のリスト情報も含めて出力されます。これにより、検索エンジンがアーカイブページの内容構成を正確に把握できます。</p>
-    </div>
-
-    <h2>プレビュー機能</h2>
-
-    <p>「プレビュー」タブでは、現在の設定に基づいて出力されるJSON-LDをリアルタイムで確認できます。投稿タイプを選択すると、その投稿タイプに対応するJSON-LDサンプルが表示されます。</p>
-
-    <div class="callout callout-tip">
-        <div class="callout-title">ヒント</div>
-        <p>プレビューで確認したJSON-LDは、<a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Googleリッチリザルトテスト</a>に貼り付けて構造化データの妥当性を検証できます。</p>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>このタブで、その種類を「出力しない」にして保存します。もう一方のプラグインを止める方法もあります。</p>
+        </div>
     </div>
 
     <nav class="page-nav">
         <a href="setup.html" class="prev">&laquo; インストール・初期設定</a>
-        <a href="troubleshooting.html" class="next">トラブルシューティング &raquo;</a>
+        <a href="roles.html" class="next">著者・発行者 &raquo;</a>
     </nav>
 
     <footer class="manual-footer">
         <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.3</p>
+        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.4</p>
     </footer>
 </main>
 

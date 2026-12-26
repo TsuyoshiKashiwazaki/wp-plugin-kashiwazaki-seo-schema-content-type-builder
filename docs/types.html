@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>タイプ別の設定 - Kashiwazaki SEO Schema Content Type Builder マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Schema Builder</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="schema-settings.html">出力するページ</a></li>
+        <li><a href="roles.html">著者・発行者</a></li>
+        <li><a href="persons.html">人物プロフィール</a></li>
+        <li class="active"><a href="types.html">タイプ別の設定</a></li>
+        <li><a href="breadcrumb.html">パンくずリスト</a></li>
+        <li><a href="preview.html">出力の確認</a></li>
+        <li><a href="other.html">その他</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>タイプ別の設定</h1>
+
+    <p class="lead">Article・NewsArticle・BlogPosting・WebPage のそれぞれにだけある項目と、「このタイプだけ著者を変える」といった設定をするタブです。記事の分野は、<a href="#post-section">記事の編集画面</a>で 1 記事ずつ入れることもできます。</p>
+
+    <p>ふつうは、最初の値のままで使えます。変えたいことがあるときだけ開いてください。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/40-types-overview.png" alt="Article・NewsArticle・BlogPosting・WebPage の設定が、上から並んだ画面" class="lightbox-trigger">
+        <figcaption>タイプごとに、出力先と項目が並びます</figcaption>
+    </figure>
+
+    <figure class="infographic">
+        <img src="images/infographics/types.png" alt="ふつうは共通の設定を使い、必要なタイプだけ別にする">
+        <figcaption>共通の設定と、タイプごとの設定の関係</figcaption>
+    </figure>
+
+    <h2>画面の地図</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:32%;">場所</th>
+                <th>あるもの</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>タイプの名前と「出力先」</td>
+                <td>そのタイプを選んでいるページの種類です。4 種類以上あるときは「投稿など 30 種類のページ」のように数だけが出ます。押すと、一覧が開きます。</td>
+            </tr>
+            <tr>
+                <td>タイプごとの項目</td>
+                <td>記事の分野・本文・コメントの数・読み上げのどれかです。タイプによって違います。NewsArticle には、このタイプだけの項目はありません。</td>
+            </tr>
+            <tr>
+                <td>著者・発行者・スポンサー</td>
+                <td>共通の設定を使うか、このタイプだけ別にするかを選びます。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>どのページにも選んでいないタイプには、「いまは使っていません。「出力するページ」で選ぶと、ここで設定できます。」と出ます。前に入れた内容は、使っていないあいだも残っています。</p>
+
+    <h2 id="post-section">記事ごとに分野を入れる</h2>
+
+    <p>記事の分野（articleSection）は、記事の編集画面で、1 記事ずつ入れられます。編集画面の右側の「記事の分野（構造化データ）」の欄に入れて、記事を保存します。いくつかあるときは、カンマで区切ります。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/44-types-post-section.png" alt="記事の編集画面の右側にある「記事の分野（構造化データ）」の欄。「構造化データ, SEO の基本」と入れてある" class="lightbox-trigger">
+        <figcaption>記事の編集画面の右側にある欄</figcaption>
+    </figure>
+
+    <p>この欄は、Article・NewsArticle・BlogPosting を出力する種類の記事に出ます。欄が見当たらないときは、<a href="schema-settings.html">出力するページ</a>で、その種類にどれかを選んでいるかを確かめてください。</p>
+
+    <p>記事の分野は、次の順番で、先に見つかったものを使います。いま何が使われるかは、欄の下に出ます。</p>
+
+    <ol>
+        <li>記事の編集画面の「記事の分野」に入れた内容</li>
+        <li>「タイプ別の設定」の Article の「記事の分野」に入れた内容（Article だけ）</li>
+        <li>記事のカテゴリーの名前</li>
+    </ol>
+
+    <h2>Article の項目</h2>
+
+    <h3>記事の分野</h3>
+
+    <p>ふつうは空のままにします。欄に薄く「カテゴリーの名前を使う（自動）」と出ているあいだは、記事のカテゴリーの名前が入ります。</p>
+
+    <p>ここに入れると、記事の編集画面で分野を入れていないすべての記事に、同じ分野が付きます。いくつかあるときは、カンマで区切ります。</p>
+
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>ここに入れた分野は、カテゴリーより優先されます。カテゴリーの名前を使いたいときは、空にしてください。記事ごとに違う分野を付けたいときは、<a href="#post-section">記事の編集画面の欄</a>に入れます。</p>
+    </div>
+
+    <h3>記事の本文</h3>
+
+    <p>「本文も入れる（先頭の 5,000 文字まで）」をオンにすると、記事の本文が構造化データにも入ります。最初の値はオンです。</p>
+
+    <h3>本文に入るもの、入らないもの</h3>
+
+    <p>本文と、本文から作る説明・画像には、記事に書いてある文と画像のうち、<strong>ページにそのまま表示されたもの</strong>だけを使います。次のものは入りません。</p>
+
+    <ul>
+        <li>非表示にしたブロックや、会員だけに見せる部分（ログインしていない人のページには入りません）</li>
+        <li>HTML の hidden 属性で隠してある文（WordPress のタブのように、あとから開く印が付いているものは入ります）</li>
+        <li>動画・音声の中に書いた、使えないブラウザーのための案内の文</li>
+        <li>ショートコード・同期パターンが表示した文（画像の説明は入れます）</li>
+        <li>表示するときに中身が決まるブロックが表示した文（記事の一覧、カスタムフィールドの値など）</li>
+        <li>目次や用語の説明のように、テーマやプラグインが足した文（行の途中や終わりに足されたときは、その行の全部が入りません）</li>
+        <li>表示するときに、住所が別のサーバー（CDN など）のものに置き換わった画像</li>
+        <li>住所を <code>/a.jpg</code>・<code>images/a.jpg</code>・<code>//example.com/a.jpg</code> のように書いた画像（住所は、<code>https://</code> から始まる形で書いてください）と、表示するときに住所が <code>/a.jpg</code> や <code>images/a.jpg</code> のような形に変わった画像</li>
+        <li>ページを分けた記事の、開いていないページの文</li>
+    </ul>
+
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>タブや「続きを読む」のボタンで開く部分の文は、CSS で閉じてあるときは、本文に入ります。hidden 属性で閉じてあるときは、WordPress のタブのように、あとから開く印が付いているものだけが入ります。CSS で見た目だけを隠した文も、見分けられないので入ります。隠した文がある記事は、<a href="preview.html">出力の確認</a>で「いまの設定での出力」のコードを見て、入っていないかを確かめてください。</p>
+    </div>
+
+    <h3>一部の人にだけ見せる記事があるとき</h3>
+
+    <p>会員だけに見せる記事などがあるサイトでは、まず、<a href="preview.html">出力の確認</a>で「いまの設定での出力」のコードを見ます。見せない文が入っていなければ、保存します。保存したら、「実際のページ」に「いまの設定がまだ反映されていません」と出ないことも見ます（公開中のページを、ログインしていない人と同じように開いて、コードとくらべています）。「いまの設定での出力」のコードが表示されないとき（結果を取れなかったときも、何も出力されないときも）は、この知らせが出ているかどうかにかかわらず、保存してから、ログアウトしたブラウザーで記事を開き、「ページのソースを表示」で「kssctb-schema」を探して、出ているコードを直接見てください。見せない文が入っているときや、題名も出したくないときは、次のどちらかにします。パスワード付きの記事には、もともと何も出力しません。</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:36%;">したいこと</th>
+                <th>設定</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>その種類のページには、何も出力しない</td>
+                <td><a href="schema-settings.html">出力するページ</a>で、その種類を「出力しない」にします。</td>
+            </tr>
+            <tr>
+                <td>題名と説明だけを出力する</td>
+                <td>「本文も入れる」をオフにして、その記事に「抜粋」と「アイキャッチ画像」を付けます。付けないと、説明に本文の先頭 160 文字が、画像に本文の画像が使われます。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>文章の長さ（wordCount）は、オフにしても本文から数えて出力します。</p>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>NewsArticle・BlogPosting・WebPage に本文は入りませんが、説明と画像の決まりは同じです。固定ページには、ふつう「抜粋」の欄がありません。一部の人にだけ見せる固定ページがあるときは、固定ページを「出力しない」にします。</p>
+    </div>
+
+    <h2>NewsArticle の項目</h2>
+
+    <p>選べるのは、著者・発行者・スポンサーだけです。キーワード（keywords）には、ほかのタイプと同じように、記事に付けたタグの名前がそのまま入ります。キーワードを変えたいときは、記事のタグを変えてください。</p>
+
+    <h2>BlogPosting の項目</h2>
+
+    <h3>コメントの数</h3>
+
+    <p>「承認したコメントの数を入れる」をオンにすると、記事のコメントの数が入ります。最初の値はオフです。コメントが 0 件の記事には入りません。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/42-types-blogposting.png" alt="BlogPosting の設定。出力先は導入事例" class="lightbox-trigger">
+        <figcaption>BlogPosting の設定</figcaption>
+    </figure>
+
+    <h2>WebPage の項目</h2>
+
+    <h3>音声での読み上げ</h3>
+
+    <p>「読み上げに向いた場所を伝える」をオンにすると、ページの中で音声の読み上げに向いた場所を伝えます。最初の値はオフです。</p>
+
+    <p>Google では試験中の機能です。使われるのは、英語で公開しているサイトの内容を、米国で Google Home を英語で使っている人に読み上げるときだけです。日本語のサイトでは、オフのままでかまいません。</p>
+
+    <h3>読み上げる場所</h3>
+
+    <p>「音声での読み上げ」をオンにすると出る欄です。読み上げる場所を、CSS のセレクターで入れます。いくつかあるときは、カンマで区切ります。空のときは、ページの見出し（h1）と、本文（.entry-content）の最初の段落を伝えます。本文の場所に別の名前を使っているテーマでは、最初の段落が伝わりません。そのときは、テーマに合わせて入れてください。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/43-types-speakable.png" alt="音声での読み上げをオンにして、読み上げる場所の欄が出たところ" class="lightbox-trigger">
+        <figcaption>オンにすると、場所を入れる欄が出ます</figcaption>
+    </figure>
+
+    <h2>著者・発行者・スポンサーを、このタイプだけ別にする</h2>
+
+    <p>どのタイプにも、著者・発行者・スポンサーの欄があります。</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:40%;">選択肢</th>
+                <th>選ぶとどうなるか</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>共通の設定を使う（…）</td>
+                <td>「著者・発行者」のタブで決めた内容を使います。最初の値です。かっこの中に、いまの内容が出ます。「まだ選んでいません」「名前がまだ空です」と出るときは、「著者・発行者」のタブで先に入れてください。</td>
+            </tr>
+            <tr>
+                <td>（タイプの名前）だけ別にする</td>
+                <td>下に入力欄が出ます。最初は、共通の設定と同じ内容が入っています。変えたところだけ書き直します。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/41-types-override.png" alt="NewsArticle の著者だけを、広報担当の組織にしたところ" class="lightbox-trigger">
+        <figcaption>NewsArticle の著者だけを、別の内容にした例</figcaption>
+    </figure>
+
+    <p>入力欄の使い方は、<a href="roles.html">著者・発行者</a>のタブと同じです。「共通の設定を使う」に戻して保存すると、このタイプだけの内容は消えます。保存する前なら、「別にする」を選び直すと元に戻ります。</p>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>WebPage の発行者を別にすると、一覧ページ（CollectionPage・ProfilePage）の発行者にも使われます。WebPage を一覧ページだけに使っているときは、発行者の欄だけが出ます。</p>
+    </div>
+
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>「別にする」を選んだ役割は、共通の設定を後から変えても変わりません。両方を直してください。</p>
+    </div>
+
+    <h2>よくある使い方</h2>
+
+    <h3>お知らせだけ、広報の名前で出す</h3>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>「出力するページ」で、お知らせを「NewsArticle（ニュース・お知らせ）」にします。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>このタブの NewsArticle で、著者を「NewsArticle だけ別にする」にします。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>著者の種類を「組織（Organization）」にして、部署の名前を入れます。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-body">
+            <p>「変更を保存」を押し、「出力の確認」でお知らせの記事を確かめます。</p>
+        </div>
+    </div>
+
+    <h3>本文を構造化データに入れない</h3>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>Article の「本文も入れる（先頭の 5,000 文字まで）」をオフにします。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>「変更を保存」を押します。オフにしても、説明（「抜粋」か、本文の先頭 160 文字）・画像・文章の長さは入ります。</p>
+        </div>
+    </div>
+
+    <nav class="page-nav">
+        <a href="persons.html" class="prev">&laquo; 人物プロフィール</a>
+        <a href="breadcrumb.html" class="next">パンくずリスト &raquo;</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

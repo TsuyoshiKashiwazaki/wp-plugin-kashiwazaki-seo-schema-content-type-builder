@@ -12,126 +12,350 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <h2 style="color:#fff;">Schema Builder</h2>
-        <span class="version">v1.0.3</span>
+        <span class="version">v1.0.4</span>
         <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
     </div>
     <ul>
         <li><a href="index.html">概要</a></li>
         <li><a href="setup.html">インストール・初期設定</a></li>
-        <li><a href="schema-settings.html">スキーマ設定</a></li>
+        <li><a href="schema-settings.html">出力するページ</a></li>
+        <li><a href="roles.html">著者・発行者</a></li>
+        <li><a href="persons.html">人物プロフィール</a></li>
+        <li><a href="types.html">タイプ別の設定</a></li>
+        <li><a href="breadcrumb.html">パンくずリスト</a></li>
+        <li><a href="preview.html">出力の確認</a></li>
+        <li><a href="other.html">その他</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
         <li class="active"><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
     </ul>
 </nav>
 
 <main class="content">
     <h1>トラブルシューティング</h1>
-    <p class="lead">Kashiwazaki SEO Schema Content Type Builder の使用中に発生しうる問題と対処法、動作要件、技術仕様について解説します。</p>
 
-    <h2>よくある問題と対処法</h2>
+    <p class="lead">うまくいかないときに、症状から原因と対処を探すページです。</p>
 
-    <h3>JSON-LDが出力されない</h3>
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">考えられる原因</th>
-                <th>対処法</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>プラグインが有効化されていない</td>
-                <td>管理画面の「プラグイン」一覧で、本プラグインが有効になっていることを確認してください。</td>
-            </tr>
-            <tr>
-                <td>テーマが <code>wp_head()</code> を呼び出していない</td>
-                <td>テーマの <code>header.php</code> に <code>&lt;?php wp_head(); ?&gt;</code> が記述されていることを確認してください。</td>
-            </tr>
-            <tr>
-                <td>該当投稿タイプのスキーマ出力がOFFになっている</td>
-                <td>設定画面の「投稿タイプ設定」タブで、対象の投稿タイプのスキーマ出力が有効になっていることを確認してください。</td>
-            </tr>
-            <tr>
-                <td>キャッシュプラグインが古い出力を表示している</td>
-                <td>キャッシュプラグイン（WP Super Cache、W3 Total Cacheなど）のキャッシュをクリアしてください。</td>
-            </tr>
-        </tbody>
-    </table>
+    <p>ほとんどの場合、「出力の確認」のタブで対象のページを選ぶと、原因が文で出ます。先に見てから、下の症状を探してください。</p>
 
-    <h3>リッチリザルトテストでエラーが出る</h3>
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">考えられる原因</th>
-                <th>対処法</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>必須プロパティが不足している</td>
-                <td>投稿に著者情報、アイキャッチ画像が設定されていることを確認してください。Articleスキーマでは画像が必須です。</td>
-            </tr>
-            <tr>
-                <td>他のプラグインのJSON-LDと競合している</td>
-                <td>他のSEOプラグインの構造化データ出力を無効にし、重複がないか確認してください。</td>
-            </tr>
-            <tr>
-                <td>スキーマタイプの選択が不適切</td>
-                <td>コンテンツの内容に合ったスキーマタイプ（Article、NewsArticle、BlogPosting、WebPage）を選択してください。</td>
-            </tr>
-        </tbody>
-    </table>
+    <h2>構造化データが出力されない</h2>
 
-    <h3>BreadcrumbListが重複して出力される</h3>
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">考えられる原因</th>
-                <th>対処法</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>他のプラグインもBreadcrumbListを出力している</td>
-                <td>パンくずプラグインやSEOプラグインのBreadcrumbList出力を確認し、一方を無効にしてください。</td>
-            </tr>
-            <tr>
-                <td>テーマがBreadcrumbListを出力している</td>
-                <td>テーマの構造化データ出力機能を確認し、重複を解消してください。</td>
-            </tr>
-        </tbody>
-    </table>
+    <figure class="infographic">
+        <img src="images/infographics/trouble-flow.png" alt="公開しているか、タイプを選んだか、パスワードを付けていないか、保存したか、キャッシュを消したか、の順に確かめる">
+        <figcaption>上から順に確かめます</figcaption>
+    </figure>
 
-    <h3>設定が保存されない</h3>
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">考えられる原因</th>
-                <th>対処法</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>AJAX通信がブロックされている</td>
-                <td>ブラウザの開発者ツールのコンソールでJavaScriptエラーがないか確認してください。セキュリティプラグインがAJAXリクエストをブロックしている可能性があります。</td>
-            </tr>
-            <tr>
-                <td>ユーザー権限が不足している</td>
-                <td>管理者権限（manage_options）を持つユーザーでログインしていることを確認してください。</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="callout callout-tip">
-        <div class="callout-title">ヒント</div>
-        <p>問題が解決しない場合は、一度プラグインを無効化してから再有効化してみてください。設定値はデータベースに保持されるため、再有効化後も設定は維持されます。</p>
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>「出力の確認」のタブを開き、出力されないページを選びます。一覧に無いページは、URL を入れて「確かめる」を押します。</p>
+        </div>
     </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>「いまの設定での出力」に理由が書かれていれば、そのとおりに直します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>コードは出ているのに、「実際のページ」に「構造化データは入っていません。」と出るときは、「変更を保存」を押してから、キャッシュを消します。</p>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:42%;">原因</th>
+                <th>対処</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>その種類のページが「出力しない」になっている</td>
+                <td>「出力するページ」のタブで、タイプを選んで保存します。</td>
+            </tr>
+            <tr>
+                <td>下書き・予約・非公開のページである</td>
+                <td>公開すると、出力されます。</td>
+            </tr>
+            <tr>
+                <td>パスワード付きのページである</td>
+                <td>パスワード付きのページには出力しません。外すと出力されます。</td>
+            </tr>
+            <tr>
+                <td>前のページがキャッシュに残っている</td>
+                <td>キャッシュのプラグインと、サーバーのキャッシュを消します。</td>
+            </tr>
+            <tr>
+                <td>テーマが、プラグインの出力に対応していない</td>
+                <td>テーマを一時的に WordPress の標準のテーマに変えて、出力されるかを見ます。出力されるなら、テーマの作者に相談してください。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>ブラウザーの「ページのソースを表示」で探すときは、&lt;head&gt; の中を見てください。無いときは、いちばん下も見てください。記事では、ページが表示されてから作るので、WordPress 6.8 までのサイトの、ブロックテーマでないテーマでは、ページの終わりに出ます。6.9 からでも、ほかのプログラムがページの内容を書き換えると、ページの終わりに出ることがあります。</p>
+
+    <h2>設定を変えたのに、ページの内容が変わらない</h2>
+
+    <p>「出力の確認」に、次の知らせが出ていれば、公開中のページが前の内容のままです。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/80-trouble-cache.png" alt="実際のページに、いまの設定がまだ反映されていませんという知らせ" class="lightbox-trigger">
+        <figcaption>キャッシュが残っているときの知らせ</figcaption>
+    </figure>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>「変更を保存」を押したかを確かめます。ボタンの横に「保存していない変更があります。」と出ていたら、まだ保存していません。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>キャッシュのプラグインを使っていれば、そのプラグインの画面でキャッシュを消します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>サーバー会社の管理画面にキャッシュの機能があれば、そちらも消します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-body">
+            <p>「出力の確認」で、もう一度「確かめる」を押します。</p>
+        </div>
+    </div>
+
+    <h2>保存できない</h2>
+
+    <h3>直してほしい項目があるとき</h3>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/81-trouble-error.png" alt="直してほしい項目があるので、まだ保存していませんと出ているところ" class="lightbox-trigger">
+        <figcaption>ボタンの横に、保存していないことが出ます</figcaption>
+    </figure>
+
+    <p>入力に誤りがあると、「直してほしい項目があるので、まだ保存していません。」と出ます。その項目があるタブが開き、赤い枠と説明が出るので、直してから、もう一度「変更を保存」を押します。ほかの項目に入れた内容は消えません。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/82-trouble-date.png" alt="設立日に日付ではない文字を入れて、赤い枠と説明が出たところ" class="lightbox-trigger">
+        <figcaption>赤い枠の下に、直し方が出ます</figcaption>
+    </figure>
+
+    <h3>別の画面で設定が変わっているとき</h3>
+
+    <p>設定画面を 2 つ開いていたり、ほかの管理者が先に保存していたりすると、「この画面を開いたあとに、別の画面で設定が変わっています。このまま保存すると、その変更は消えます。保存しますか？」と聞かれます。</p>
+
+    <ul>
+        <li>「キャンセル」を押すと、保存しません。この画面に入れた内容は、そのまま残ります。別の画面での変更を見るときは、入れた内容を控えてから、このページを読み込み直します。</li>
+        <li>「OK」を押すと、この画面の内容で保存します。別の画面で保存した内容は消えます。</li>
+    </ul>
+
+    <h3>そのほかの文</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:48%;">文</th>
+                <th>意味と、すること</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>保存しました。そのあとに変えた内容は、まだ保存していません。</td>
+                <td>保存している間に、ほかの欄を変えています。もう一度「変更を保存」を押します。</td>
+            </tr>
+            <tr>
+                <td>別の画面で保存しているところか、データベースに書き込めない状態なので、何も変えていません。少し待って、もう一度お試しください。</td>
+                <td>ほかの人の保存が終わるのを待って、もう一度押します。保存の途中でサーバーが止まったあとは、最長で 5 分ほど、この文が出ることがあります。5 分を過ぎても同じときは、サーバーの容量が足りているかを、サーバー会社の管理画面で見ます。</td>
+            </tr>
+            <tr>
+                <td>ログインが切れています。別のタブでログインし直してから、もう一度お試しください。</td>
+                <td>画面を開いたまま、ログインが切れています。別のタブで管理画面にログインしてから、この画面でもう一度押します。入れた内容は残っています。</td>
+            </tr>
+            <tr>
+                <td>通信できませんでした。ログインし直すか、時間をおいて、もう一度お試しください。</td>
+                <td>インターネットの接続か、サーバーの調子を見ます。セキュリティのプラグインや、レンタルサーバーの WAF（怪しい通信を止める機能）が止めていることもあります。入れた内容は画面に残っているので、もう一度押します。そのときに「別の画面で設定が変わっています」と聞かれたら、途中まで保存されています。ほかの人が設定を変えていなければ、「OK」を押します。</td>
+            </tr>
+            <tr>
+                <td>この操作をする権限がありません。ログインし直してください。</td>
+                <td>管理者でログインし直します。</td>
+            </tr>
+            <tr>
+                <td>設定を受け取れませんでした。ページを読み込み直してから、もう一度お試しください。</td>
+                <td>画面を読み込み直してから、入れ直します。</td>
+            </tr>
+            <tr>
+                <td>データベースに書き込めなかったので、保存できませんでした。時間をおいて、もう一度お試しください。</td>
+                <td>入れた内容は画面に残っています。時間をおいて、もう一度「変更を保存」を押します。直らないときは、サーバーの容量が足りているかを、サーバー会社の管理画面で見ます。</td>
+            </tr>
+            <tr>
+                <td>データベースに書き込めなかったので、初期状態に戻せませんでした。時間をおいて、もう一度お試しください。</td>
+                <td>時間をおいて、もう一度「初期状態に戻す」を押します。直らないときは、サーバーの容量が足りているかを、サーバー会社の管理画面で見ます。</td>
+            </tr>
+            <tr>
+                <td>「😀」は、このサイトのデータベースに保存できない文字です。取るか、ほかの文字に替えてください。</td>
+                <td>データベースの設定が古いサイトでは、絵文字と、「𠮷」のような一部の漢字を保存できません。絵文字を取り、漢字は「吉」のような別の字に替えます。そのまま使いたいときは、データベースの文字コードを「utf8mb4」にできるかを、サーバー会社に相談してください。</td>
+            </tr>
+            <tr>
+                <td>いま画面に出していない欄の「😀」は、このサイトのデータベースに保存できない文字なので、取りました。</td>
+                <td>使わない設定にして隠れている欄に、保存できない文字が入っていました。その文字だけを取って、ほかは保存しています。その欄をまた使うときに、入っている内容を確かめてください。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>同じ種類の構造化データが 2 つ出ている</h2>
+
+    <p>たいていは、テーマかほかのプラグインも、同じ種類の構造化データを出しています。「出力の確認」の「実際のページ」の表で、「テーマか、ほかのプラグイン」と書かれた行を見てください。</p>
+
+    <p>同じタイプの行が、どちらも「このプラグイン」のときは、送る前のページを扱うほかのプログラムが、途中でエラーになっていることがあります。サーバーのエラーの記録を見て、そのプログラムを更新するか、止めます。</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:42%;">重なっているもの</th>
+                <th>対処</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>記事（Article など）・WebPage・CollectionPage・ProfilePage</td>
+                <td>「出力するページ」で、その種類を「出力しない」にします。または、もう一方のプラグインやテーマの設定で止めます。</td>
+            </tr>
+            <tr>
+                <td>パンくずリスト（BreadcrumbList）</td>
+                <td>「パンくずリスト」のタブで出力をやめます。または、もう一方を止めます。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>著者・写真・画像が思ったとおりに出ない</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:40%;">症状</th>
+                <th>原因と対処</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>著者が出ない</td>
+                <td>「著者・発行者」のタブで、著者の種類が「出力しない」になっていないかを見ます。</td>
+            </tr>
+            <tr>
+                <td>著者の名前がログイン名のまま</td>
+                <td>「人物プロフィール」の「名前を変える」から、「ブログ上の表示名」を選び直します。</td>
+            </tr>
+            <tr>
+                <td>発行者に、このサイトと違う内容が出る</td>
+                <td>「タイプ別の設定」で、そのタイプだけ別の発行者になっていないかを見ます。</td>
+            </tr>
+            <tr>
+                <td>人物プロフィールを直しても、出力が変わらない</td>
+                <td>「著者・発行者」か「タイプ別の設定」のタブに「以前の画面で入れた次の内容を…」と出ていれば、「この内容を消して、人物プロフィールを使う」を押して保存します。</td>
+            </tr>
+            <tr>
+                <td>記事の画像が出ない</td>
+                <td>記事にアイキャッチ画像を付けます。本文の画像は、アイキャッチ画像が無いときだけ使います。</td>
+            </tr>
+            <tr>
+                <td>前の版で選んだ画像やロゴが、空になっている</td>
+                <td>前の版（1.0.3 まで）では、日本語のファイル名の画像を保存すると、URL の途中が欠けていました。欠けた URL からは画像を開けないので、空にして扱います。「画像を選ぶ」で選び直して、保存してください。</td>
+            </tr>
+            <tr>
+                <td>すべての記事に、同じ分野が付く</td>
+                <td>「タイプ別の設定」の「記事の分野」に入っている内容を消すと、カテゴリーの名前になります。記事ごとに変えたいときは、記事の編集画面の<a href="types.html#post-section">「記事の分野」の欄</a>に入れます。</td>
+            </tr>
+            <tr>
+                <td>前の版で入れたニュースのキーワードが出ない</td>
+                <td>キーワードには、いつも記事のタグの名前を使います。前の版で入れたキーワードは使いません。出したいキーワードは、記事にタグとして付けてください。</td>
+            </tr>
+            <tr>
+                <td>トップページに、記事の一覧（ItemList）が出ない</td>
+                <td>テーマが、トップページ専用のテンプレート（front-page.php）を使っています。最新の投稿が並んでいるとは限らないので、ページの名前や URL だけを出力します。「出力の確認」にも、その理由が表示されます。</td>
+            </tr>
+            <tr>
+                <td>本文が出ない</td>
+                <td>本文が入るのは Article だけです。本文には、記事に書いてある文のうち、ページにそのまま表示されたものだけを使うので、ショートコードや同期パターンだけで作った記事では出ません。「出力の確認」に、出ない理由が表示されます。「抜粋」を書くと、説明として出力されます。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Google のテストで、警告や誤りが出る</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:42%;">症状</th>
+                <th>原因と対処</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>「項目がありません（省略可）」のような警告が出る</td>
+                <td>任意の項目が無いという知らせです。ページに載せている内容で、入れられるものがあれば入れます。無ければ、そのままでかまいません。</td>
+            </tr>
+            <tr>
+                <td>検出された項目が無いと出る</td>
+                <td>そのタイプが、Google の特別な表示の対象ではないことがあります。WebPage と CollectionPage は対象ではありません。書き方に誤りが無いかは、Schema.org の検証ツールで調べます。</td>
+            </tr>
+            <tr>
+                <td>ページを読み込めないと出る</td>
+                <td>インターネットに公開しているページかを確かめます。アクセスを制限しているサイトは、調べられません。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>設定画面が開かない・動かない</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:42%;">症状</th>
+                <th>原因と対処</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>左のメニューに出ない</td>
+                <td>管理者でログインしているかと、プラグインが有効になっているかを見ます。</td>
+            </tr>
+            <tr>
+                <td>「この画面を開く権限がありません。」と出る</td>
+                <td>管理者でログインし直します。</td>
+            </tr>
+            <tr>
+                <td>有効化すると「別のフォルダーに入っているものが、すでに有効になっています」と出る</td>
+                <td>同じプラグインが 2 つ入っています。<a href="setup.html">インストール・初期設定</a>の「同じ名前のプラグインが 2 つ並んだとき」の順に入れ替えます。</td>
+            </tr>
+            <tr>
+                <td>「この画面を使うには、ブラウザの JavaScript をオンにしてください。」と出る</td>
+                <td>ブラウザーの設定で、JavaScript をオンにします。</td>
+            </tr>
+            <tr>
+                <td>タブを押しても動かない</td>
+                <td>ほかのプラグインの誤りで止まっていることがあります。ほかのプラグインを 1 つずつ止めて、動くかを見ます。</td>
+            </tr>
+        </tbody>
+    </table>
 
     <h2>動作要件</h2>
 
     <table>
         <thead>
             <tr>
-                <th style="width:35%;">項目</th>
+                <th style="width:34%;">項目</th>
                 <th>要件</th>
             </tr>
         </thead>
@@ -142,91 +366,36 @@
             </tr>
             <tr>
                 <td>PHP</td>
-                <td>7.4 以上</td>
+                <td>7.2 以上</td>
             </tr>
             <tr>
-                <td>対応ブラウザ</td>
-                <td>Chrome、Firefox、Safari、Edge（最新版）</td>
+                <td>ブラウザー</td>
+                <td>Chrome・Firefox・Safari・Edge の新しい版</td>
+            </tr>
+            <tr>
+                <td>設定できる人</td>
+                <td>管理者</td>
             </tr>
         </tbody>
     </table>
 
-    <h2>技術仕様</h2>
+    <h2>できないこと</h2>
 
     <ul>
-        <li><strong>データ保存:</strong> wp_options（動的設定）、user_meta</li>
-        <li><strong>カスタムテーブル:</strong> なし</li>
-        <li><strong>外部通信:</strong> なし</li>
-        <li><strong>Cronイベント:</strong> なし</li>
-        <li><strong>メール送信:</strong> なし</li>
-        <li><strong>AJAXハンドラー:</strong> 4個（設定保存・取得・プレビュー関連）</li>
-        <li><strong>セキュリティ:</strong> nonce検証、manage_options権限チェック、入出力サニタイズ</li>
+        <li>商品・レシピ・求人・よくある質問・イベントなどのタイプは出力できません。</li>
+        <li>記事ごとに、違うタイプを選ぶことはできません。</li>
+        <li>検索結果のページと、404 のページには出力できません。</li>
+        <li>テーマやほかのプラグインが出している構造化データを、このプラグインから消すことはできません。</li>
     </ul>
-
-    <h2>アーキテクチャ</h2>
-
-    <p>Kashiwazaki SEO Schema Content Type Builder は以下のコンポーネントで構成されています。</p>
-
-    <h3>フロントエンド出力</h3>
-    <ul>
-        <li>JSON-LD構造化データを <code>&lt;head&gt;</code> 内にインライン出力</li>
-        <li>Article / NewsArticle / BlogPosting / WebPage の4種類のスキーマに対応</li>
-        <li>BreadcrumbListスキーマの自動生成</li>
-        <li>アーカイブページにCollectionPage / ProfilePageスキーマを出力</li>
-    </ul>
-
-    <h3>バックエンド</h3>
-    <ul>
-        <li>設定データは <code>wp_options</code> テーブルに保存</li>
-        <li>ユーザーごとの表示設定は <code>user_meta</code> に保存</li>
-        <li>管理画面は1ページ・5タブ構成で <code>manage_options</code> 権限のユーザーのみアクセス可能</li>
-        <li>4つのAJAXハンドラーで非同期の設定保存・取得を実現</li>
-        <li>すべてのリクエストに nonce 検証を実施</li>
-    </ul>
-
-    <h3>スキーマ生成フロー</h3>
-
-    <div class="step">
-        <span class="step-number">1</span>
-        <div class="step-body">
-            <p>ページ表示時に <code>wp_head</code> フックでスキーマ生成が開始されます。</p>
-        </div>
-    </div>
-
-    <div class="step">
-        <span class="step-number">2</span>
-        <div class="step-body">
-            <p>現在のページの投稿タイプを判定し、対応するスキーマタイプの設定を取得します。</p>
-        </div>
-    </div>
-
-    <div class="step">
-        <span class="step-number">3</span>
-        <div class="step-body">
-            <p>投稿データ（タイトル、著者、公開日、更新日、アイキャッチ画像など）からJSON-LDを組み立てます。</p>
-        </div>
-    </div>
-
-    <div class="step">
-        <span class="step-number">4</span>
-        <div class="step-body">
-            <p>BreadcrumbList設定が有効であれば、パンくずデータも含めたJSON-LDを <code>&lt;head&gt;</code> 内に出力します。</p>
-        </div>
-    </div>
-
-    <div class="callout callout-note">
-        <div class="callout-title">補足</div>
-        <p>カスタムテーブルやCronイベント、外部HTTP通信は使用しないため、プラグインの削除時にデータベースに不要なデータが残ることはありません。<code>wp_options</code> と <code>user_meta</code> の設定値のみが削除対象です。</p>
-    </div>
 
     <nav class="page-nav">
-        <a href="schema-settings.html" class="prev">&laquo; スキーマ設定</a>
-        <span></span>
+        <a href="faq.html" class="prev">&laquo; よくある質問</a>
+        <a href="glossary.html" class="next">用語集 &raquo;</a>
     </nav>
 
     <footer class="manual-footer">
         <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.3</p>
+        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.4</p>
     </footer>
 </main>
 

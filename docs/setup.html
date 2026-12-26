@@ -12,158 +12,227 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <h2 style="color:#fff;">Schema Builder</h2>
-        <span class="version">v1.0.3</span>
+        <span class="version">v1.0.4</span>
         <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
     </div>
     <ul>
         <li><a href="index.html">概要</a></li>
         <li class="active"><a href="setup.html">インストール・初期設定</a></li>
-        <li><a href="schema-settings.html">スキーマ設定</a></li>
+        <li><a href="schema-settings.html">出力するページ</a></li>
+        <li><a href="roles.html">著者・発行者</a></li>
+        <li><a href="persons.html">人物プロフィール</a></li>
+        <li><a href="types.html">タイプ別の設定</a></li>
+        <li><a href="breadcrumb.html">パンくずリスト</a></li>
+        <li><a href="preview.html">出力の確認</a></li>
+        <li><a href="other.html">その他</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
         <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
     </ul>
 </nav>
 
 <main class="content">
     <h1>インストール・初期設定</h1>
-    <p class="lead">Kashiwazaki SEO Schema Content Type Builder のインストール方法と、構造化データ出力に必要な基本設定を説明します。</p>
 
-    <h2>インストール手順</h2>
+    <p class="lead">プラグインを入れてから、最初の構造化データが出力されるのを確かめるまでを、順番に説明します。</p>
+
+    <figure class="infographic">
+        <img src="images/infographics/setup-flow.png" alt="入れて有効にする、おすすめの設定を入れる、著者と発行者を確かめる、保存して出力を見る、の 4 つの手順">
+        <figcaption>使い始めるまでの 4 つの手順</figcaption>
+    </figure>
+
+    <h2>プラグインを入れる</h2>
 
     <div class="step">
         <span class="step-number">1</span>
         <div class="step-body">
-            <p>WordPress管理画面から <strong>プラグイン &gt; 新規追加</strong> に移動し、「Kashiwazaki SEO Schema Content Type Builder」を検索します。または、プラグインのZIPファイルを <strong>プラグイン &gt; 新規追加 &gt; プラグインのアップロード</strong> からアップロードします。</p>
+            <p><a href="https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-schema-content-type-builder" target="_blank" rel="noopener">配布ページ（GitHub）</a>を開き、「Code」を押して「Download ZIP」を選び、ZIP ファイルを保存します。</p>
         </div>
     </div>
 
     <div class="step">
         <span class="step-number">2</span>
         <div class="step-body">
-            <p>「今すぐインストール」をクリックし、インストール完了後「有効化」をクリックします。</p>
+            <p>管理画面の左のメニューで「プラグイン」&gt;「プラグインを追加」を開き、「プラグインのアップロード」を押します。</p>
+            <p>「ファイルを選択」で、保存した ZIP ファイルを選び、「今すぐインストール」を押します。</p>
+        </div>
+    </div>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/01-setup-upload.png" alt="プラグインを追加する画面で、ZIP ファイルを選ぶところ" class="lightbox-trigger">
+        <figcaption>ZIP ファイルを選んで「今すぐインストール」を押します</figcaption>
+    </figure>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>インストールが終わったら、「プラグインを有効化」を押します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-body">
+            <p>左のメニューの下のほうに「Kashiwazaki SEO Schema Content Type Builder」が増えます。押すと設定画面が開きます。プラグインの一覧にある「設定」からも開けます。</p>
+        </div>
+    </div>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/00-menu-location.png" alt="左のメニューに増えた Kashiwazaki SEO Schema Content Type Builder の場所" class="lightbox-trigger">
+        <figcaption>左のメニューに増えた項目を押すと、設定画面が開きます</figcaption>
+    </figure>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>有効にしただけでは、どのページにも何も出力しません。次の「最初の設定」で選んで保存すると、出力が始まります。</p>
+    </div>
+
+    <h2>最初の設定</h2>
+
+    <h3>1. おすすめの設定を入れる</h3>
+
+    <p>まだ何も選んでいないときは、「出力するページ」のタブの上に、次の案内が出ます。「おすすめの設定を入れる」を押すと、よく使われる組み合わせが画面に入ります。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/02-setup-recommended.png" alt="何も選んでいないときに出る、おすすめの設定を入れるボタン" class="lightbox-trigger">
+        <figcaption>何も選んでいないときだけ出る案内</figcaption>
+    </figure>
+
+    <p>このボタンで入るのは、次の内容です。</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:46%;">対象</th>
+                <th>入る内容</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>投稿</td>
+                <td>Article</td>
+            </tr>
+            <tr>
+                <td>固定ページ</td>
+                <td>WebPage</td>
+            </tr>
+            <tr>
+                <td>トップページ（または投稿ページ）・カテゴリー・タグ・投稿者・日付の一覧</td>
+                <td>CollectionPage</td>
+            </tr>
+            <tr>
+                <td>著者</td>
+                <td>記事の投稿者（記事ごとに変わります）</td>
+            </tr>
+            <tr>
+                <td>発行者</td>
+                <td>このサイト（サイトの名前・URL・ロゴ）</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>テーマやプラグインで増やしたページの種類（お知らせ・導入事例など）は「出力しない」のままです。必要なら、同じタブの表で選びます。選び方は<a href="schema-settings.html">出力するページ</a>で説明しています。</p>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>このボタンは、画面に内容を入れるだけです。「変更を保存」を押すまでは、サイトに反映されません。著者や発行者をすでに選んでいるときは、その内容を変えません。</p>
+    </div>
+
+    <h3>2. 著者と発行者を確かめる</h3>
+
+    <p>「著者・発行者」のタブを開き、発行者の名前・URL・ロゴが正しいかを見ます。サイトにロゴもサイトアイコンも登録していないときは、ロゴの欄が空になります。「画像を選ぶ」で選んでください。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/04-setup-roles.png" alt="発行者の種類・名前・サイトの URL・ロゴ画像の欄" class="lightbox-trigger">
+        <figcaption>発行者には、このサイトの名前・URL・ロゴが入っています</figcaption>
+    </figure>
+
+    <p>著者の写真や肩書も入れたいときは、<a href="persons.html">人物プロフィール</a>のタブで入れます。</p>
+
+    <h3>3. 保存する</h3>
+
+    <p>画面の下の「変更を保存」を押します。保存できると、ボタンの横に「保存しました。」と出ます。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/03-setup-saved.png" alt="変更を保存のボタンと、保存しましたの文" class="lightbox-trigger">
+        <figcaption>保存できたときの表示</figcaption>
+    </figure>
+
+    <p>「変更を保存」は、どのタブを開いていても同じです。7 つのタブの内容を、まとめて保存します。</p>
+
+    <h3>4. 出力を確かめる</h3>
+
+    <p>「出力の確認」のタブで、確かめたいページを選びます。「いまの設定での出力」にコードが出て、「実際のページ」の表に「このプラグイン」と書かれた行があれば、出力できています。くわしくは<a href="preview.html">出力の確認</a>で説明しています。</p>
+
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>ページのキャッシュを使っているサイトでは、保存しても、しばらく前のページが表示されることがあります。キャッシュのプラグインやサーバーのキャッシュを消してから確かめてください。</p>
+    </div>
+
+    <h2>新しい版に入れ替える</h2>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>入れるときと同じように、<a href="https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-schema-content-type-builder" target="_blank" rel="noopener">配布ページ（GitHub）</a>から新しい ZIP ファイルを保存し、「プラグインのアップロード」で選んで、「今すぐインストール」を押します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>「プラグインはインストール済みです。」と出たら、「アップロードしたもので現在のものを置き換える」を押します。</p>
         </div>
     </div>
 
     <div class="step">
         <span class="step-number">3</span>
         <div class="step-body">
-            <p>管理画面の左メニューに「Kashiwazaki SEO Schema Content Type Builder」が追加されます。クリックして設定画面を開きます。</p>
+            <p>設定画面を開き、「出力の確認」で出力を確かめます。</p>
         </div>
     </div>
 
-    <figure class="screenshot">
-        <img src="images/screenshots/00-menu-location.png" alt="管理画面メニューの位置" class="lightbox-trigger">
-        <figcaption>管理画面の左メニューにプラグインが追加されます</figcaption>
-    </figure>
+    <p>入れ替えても、設定と人物プロフィールはそのまま残ります。前の版の画面で入れた内容も、新しい画面に引き継がれます（NewsArticle のキーワードだけは、記事のタグを使う形に変わりました）。前の版でページに出ていなかった住所と電話番号は、入れ替えただけでも、保存しただけでも出ません（<a href="roles.html">著者・発行者</a>の「前の版で入れた住所と電話番号」）。</p>
 
-    <div class="callout callout-tip">
-        <div class="callout-title">ヒント</div>
-        <p>有効化直後から、デフォルト設定で構造化データが自動出力されます。必要に応じて投稿タイプごとのスキーマ設定を調整してください。</p>
+    <p>前の版で、タイプの「有効化」をオフにしていたときは、そのタイプに選んでいたページが「出力しない」になります。前の版でも出力していなかったので、ページの内容は変わりません。</p>
+
+    <h3>同じ名前のプラグインが 2 つ並んだとき</h3>
+
+    <p>「プラグインはインストール済みです。」と出ずに終わったときは、前のものとフォルダーの名前が違うので、プラグインの一覧に同じ名前が 2 つ並びます。次の順に入れ替えると、設定は残ります。</p>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>前からあるほうの「無効化」を押します。</p>
+        </div>
     </div>
 
-    <h2>管理画面の構成</h2>
-
-    <p>設定画面は1ページ・5タブ構成になっており、すべての設定を一画面で管理できます。</p>
-
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">タブ名</th>
-                <th>内容</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>基本設定</td>
-                <td>プラグイン全体のON/OFF、デフォルトスキーマタイプの設定</td>
-            </tr>
-            <tr>
-                <td>投稿タイプ設定</td>
-                <td>投稿タイプごとのスキーマタイプと出力内容の個別設定</td>
-            </tr>
-            <tr>
-                <td>BreadcrumbList</td>
-                <td>パンくずリスト構造化データの出力設定</td>
-            </tr>
-            <tr>
-                <td>アーカイブ設定</td>
-                <td>アーカイブページ向けスキーマの設定</td>
-            </tr>
-            <tr>
-                <td>プレビュー</td>
-                <td>現在の設定で出力されるJSON-LDのプレビュー確認</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h2>基本設定</h2>
-
-    <h3>デフォルトスキーマタイプ</h3>
-    <p>投稿タイプ別の個別設定が行われていない場合に適用されるデフォルトのスキーマタイプを選択します。</p>
-
-    <table>
-        <thead>
-            <tr>
-                <th style="width:35%;">スキーマタイプ</th>
-                <th>説明</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Article</td>
-                <td>一般的な記事コンテンツ。最も汎用的なスキーマタイプです。</td>
-            </tr>
-            <tr>
-                <td>NewsArticle</td>
-                <td>ニュース記事。Google Newsへの掲載を目指す場合に適しています。</td>
-            </tr>
-            <tr>
-                <td>BlogPosting</td>
-                <td>ブログ記事。個人ブログや企業ブログの投稿に最適です。</td>
-            </tr>
-            <tr>
-                <td>WebPage</td>
-                <td>一般的なWebページ。固定ページや情報ページに適しています。</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="callout callout-note">
-        <div class="callout-title">補足</div>
-        <p>デフォルトでは投稿（post）にArticle、固定ページ（page）にWebPageが割り当てられます。投稿タイプ設定タブで個別にカスタマイズ可能です。</p>
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>新しく入れたほうの「有効化」を押します。</p>
+        </div>
     </div>
 
-    <h2>出力されるJSON-LDの例</h2>
-
-    <p>Articleスキーマの出力例:</p>
-    <pre><code>{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "記事タイトル",
-  "author": {
-    "@type": "Person",
-    "name": "著者名"
-  },
-  "datePublished": "2025-01-01T00:00:00+09:00",
-  "dateModified": "2025-01-02T00:00:00+09:00",
-  "publisher": {
-    "@type": "Organization",
-    "name": "サイト名"
-  }
-}</code></pre>
-
-    <div class="callout callout-tip">
-        <div class="callout-title">ヒント</div>
-        <p>JSON-LDの出力は <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Googleリッチリザルトテスト</a> で確認できます。</p>
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>前からあるほうの「削除」を押します。</p>
+        </div>
     </div>
+
+    <h2>使うのをやめる</h2>
+
+    <p>プラグインの一覧で「無効化」を押すと、構造化データは出力されなくなります。設定は残るので、もう一度有効にすれば元に戻ります。削除したときの扱いは<a href="other.html">その他</a>で決められます。</p>
 
     <nav class="page-nav">
         <a href="index.html" class="prev">&laquo; 概要</a>
-        <a href="schema-settings.html" class="next">スキーマ設定 &raquo;</a>
+        <a href="schema-settings.html" class="next">出力するページ &raquo;</a>
     </nav>
 
     <footer class="manual-footer">
         <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.3</p>
+        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.4</p>
     </footer>
 </main>
 

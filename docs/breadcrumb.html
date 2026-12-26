@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>パンくずリスト - Kashiwazaki SEO Schema Content Type Builder マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Schema Builder</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="schema-settings.html">出力するページ</a></li>
+        <li><a href="roles.html">著者・発行者</a></li>
+        <li><a href="persons.html">人物プロフィール</a></li>
+        <li><a href="types.html">タイプ別の設定</a></li>
+        <li class="active"><a href="breadcrumb.html">パンくずリスト</a></li>
+        <li><a href="preview.html">出力の確認</a></li>
+        <li><a href="other.html">その他</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>パンくずリスト</h1>
+
+    <p class="lead">トップページからそのページまでの道すじを、構造化データで伝えるかどうかを決めるタブです。</p>
+
+    <p>オンにすると、「出力するページ」で選んだページに、パンくずリストの構造化データが一緒に付きます。画面に見えるパンくずリストを作る機能ではありません。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/50-breadcrumb-off.png" alt="パンくずリストを出力するのチェックがオフの画面" class="lightbox-trigger">
+        <figcaption>最初はオフです</figcaption>
+    </figure>
+
+    <figure class="infographic">
+        <img src="images/infographics/breadcrumb.png" alt="ホーム、親カテゴリー、カテゴリー、記事の題名の順に並ぶ道すじ">
+        <figcaption>トップページから記事までの道すじ</figcaption>
+    </figure>
+
+    <h2>3 つの設定</h2>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/51-breadcrumb-on.png" alt="パンくずリストをオンにして、最初の項目の名前と親カテゴリーの欄が出たところ" class="lightbox-trigger">
+        <figcaption>オンにすると、残りの 2 つの設定と例が出ます</figcaption>
+    </figure>
+
+    <h3>パンくずリスト</h3>
+
+    <p>「パンくずリストを出力する」をオンにすると、出力を始めます。最初の値はオフです。</p>
+
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>テーマやほかのプラグインがパンくずリストの構造化データを出しているときは、重なるのでオフのままにします。出ているかどうかは、<a href="preview.html">出力の確認</a>の「実際のページ」の表で、BreadcrumbList の行を見ると分かります。</p>
+    </div>
+
+    <h3>最初の項目の名前</h3>
+
+    <p>トップページを表す名前です。最初の値は「ホーム」です。空のまま保存すると「ホーム」に戻ります。画面に見えているパンくずリストが「トップ」なら、ここも「トップ」にそろえます。</p>
+
+    <h3>親カテゴリー</h3>
+
+    <p>「親カテゴリーも並べる」がオンのときは、親カテゴリーから順に並べます。最初の値はオンです。オフにすると、記事が入っているカテゴリー 1 つだけになります。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/52-breadcrumb-short.png" alt="最初の項目の名前をトップにして、親カテゴリーをオフにしたところ" class="lightbox-trigger">
+        <figcaption>下の「例」が、設定に合わせて変わります</figcaption>
+    </figure>
+
+    <h2>ページの種類ごとの道すじ</h2>
+
+    <p>（ ）の中は、サイトにそのページがあり、公開しているときだけ入ります。</p>
+
+    <h3>投稿・固定ページ</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:30%;">ページ</th>
+                <th>道すじ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>投稿</td>
+                <td>ホーム ›（投稿ページ）›（親カテゴリー）› カテゴリー › 記事の題名</td>
+            </tr>
+            <tr>
+                <td>固定ページ</td>
+                <td>ホーム ›（親のページ）› ページの題名</td>
+            </tr>
+            <tr>
+                <td>カスタム投稿タイプ</td>
+                <td>ホーム ›（その種類の一覧ページ）›（親の記事）› 記事の題名</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>2 つ以上のカテゴリーに入っている記事では、記事の URL に使われるカテゴリーと同じ 1 つを選びます。その下のカテゴリーにも入っていれば、下のカテゴリーを選びます。</p>
+
+    <h3>一覧ページ</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:30%;">ページ</th>
+                <th>道すじ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>カテゴリー・タグの一覧</td>
+                <td>ホーム ›（投稿ページ）›（親カテゴリー）› カテゴリーやタグの名前</td>
+            </tr>
+            <tr>
+                <td>増やした分類の一覧</td>
+                <td>ホーム ›（その分類を使う投稿タイプの一覧ページ）›（親の分類）› 分類の名前</td>
+            </tr>
+            <tr>
+                <td>投稿タイプの一覧</td>
+                <td>ホーム › 投稿タイプの名前</td>
+            </tr>
+            <tr>
+                <td>投稿者の一覧</td>
+                <td>ホーム › 投稿者の名前</td>
+            </tr>
+            <tr>
+                <td>日付の一覧</td>
+                <td>ホーム ›（投稿ページ）› 年 › 月 › 日</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>トップページのように、項目が 1 つだけになるページには出力しません。</p>
+    </div>
+
+    <h2>出力の例</h2>
+
+    <p>投稿に出力される、パンくずリストの部分です。値は見本です。</p>
+
+    <pre><code>{
+    "@type": "BreadcrumbList",
+    "@id": "https://example.com/structured-data/#breadcrumb",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "ホーム",
+            "item": "https://example.com/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "マーケティング",
+            "item": "https://example.com/category/marketing/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "SEO",
+            "item": "https://example.com/category/marketing/seo/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "構造化データの基本と始め方",
+            "item": "https://example.com/structured-data/"
+        }
+    ]
+}</code></pre>
+
+    <h2>よくある使い方</h2>
+
+    <h3>画面のパンくずリストと同じ形にする</h3>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>サイトの記事を開き、画面に見えているパンくずリストの最初の名前を見ます。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>「パンくずリストを出力する」をオンにして、「最初の項目の名前」を同じ名前にします。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>画面のパンくずリストに親カテゴリーが無いなら、「親カテゴリーも並べる」をオフにします。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-body">
+            <p>「変更を保存」を押し、「出力の確認」で記事を選んで確かめます。</p>
+        </div>
+    </div>
+
+    <nav class="page-nav">
+        <a href="types.html" class="prev">&laquo; タイプ別の設定</a>
+        <a href="preview.html" class="next">出力の確認 &raquo;</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

@@ -12,100 +12,272 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <h2 style="color:#fff;">Schema Builder</h2>
-        <span class="version">v1.0.3</span>
+        <span class="version">v1.0.4</span>
         <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
     </div>
     <ul>
         <li class="active"><a href="index.html">概要</a></li>
         <li><a href="setup.html">インストール・初期設定</a></li>
-        <li><a href="schema-settings.html">スキーマ設定</a></li>
+        <li><a href="schema-settings.html">出力するページ</a></li>
+        <li><a href="roles.html">著者・発行者</a></li>
+        <li><a href="persons.html">人物プロフィール</a></li>
+        <li><a href="types.html">タイプ別の設定</a></li>
+        <li><a href="breadcrumb.html">パンくずリスト</a></li>
+        <li><a href="preview.html">出力の確認</a></li>
+        <li><a href="other.html">その他</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
         <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
     </ul>
 </nav>
 
 <main class="content">
-    <h1>Kashiwazaki SEO Schema Content Type Builder マニュアル</h1>
-    <img src="images/main-visual.png" alt="Kashiwazaki SEO Schema Content Type Builder メインビジュアル" style="width:100%;border-radius:6px;margin-bottom:16px;">
-    <p class="lead">Kashiwazaki SEO Schema Content Type Builder は、WordPressの投稿タイプごとに構造化データ（JSON-LD）を自動生成するSEOプラグインです。Article、NewsArticle、BlogPosting、WebPageの4種類のスキーマに対応し、BreadcrumbListやアーカイブページのスキーマも含めた包括的な構造化データを出力します。</p>
+    <h1>Kashiwazaki SEO Schema Content Type Builder <span style="display:inline-block;">マニュアル</span></h1>
 
-    <p>構造化データ（JSON-LD）は、検索エンジンがコンテンツの意味を正確に理解するための重要な技術要素です。本プラグインはArticle、NewsArticle、BlogPosting、WebPageの4種類のスキーマを投稿タイプ別に自動出力します。</p>
+    <img src="images/main-visual.png" alt="Kashiwazaki SEO Schema Content Type Builder メインビジュアル" style="width:100%;border-radius:6px;margin-bottom:16px;">
+
+    <p class="lead">投稿・固定ページ・一覧ページに入っている情報から、検索エンジンや AI が読み取れる「構造化データ」を自動で作り、ページに入れる WordPress プラグインです。</p>
+
+    <p>構造化データは、「題名はこれ」「書いた人はこの人」「発行しているのはこの会社」のように、ページの中身を機械が読める形で書いたものです。画面には表示されないので、ページの見た目は変わりません。</p>
+
+    <p>プラグインを有効にしただけでは、まだ何も出力しません。設定画面で「どの種類のページに、何を出力するか」を選んで保存すると、その種類の公開ページすべてに反映されます。記事を 1 つずつ開いて設定する必要はありません。</p>
 
     <h2>主な機能</h2>
 
     <div class="feature-cards">
         <div class="feature-card">
             <span class="icon">&#128196;</span>
-            <h4>JSON-LD自動生成</h4>
-            <p>Article/NewsArticle/BlogPosting/WebPageの4種類の構造化データを自動出力</p>
+            <h4>ページの種類ごとに選ぶ</h4>
+            <p>投稿・固定ページ・カスタム投稿タイプ・一覧ページのそれぞれに、出力する種類を選べます。</p>
         </div>
         <div class="feature-card">
-            <span class="icon">&#9881;</span>
-            <h4>投稿タイプ別設定</h4>
-            <p>投稿タイプごとにスキーマタイプと出力内容を個別設定</p>
+            <span class="icon">&#128100;</span>
+            <h4>著者と発行者を 1 回で</h4>
+            <p>著者・発行者・スポンサーは、1 か所に入れれば、どのタイプのページでも同じ内容が使われます（一覧ページに入るのは、発行者だけです）。</p>
         </div>
         <div class="feature-card">
-            <span class="icon">&#128218;</span>
-            <h4>アーカイブ対応</h4>
-            <p>アーカイブページにもCollectionPage等のスキーマを出力</p>
+            <span class="icon">&#128269;</span>
+            <h4>保存する前に確かめる</h4>
+            <p>いまの設定でどんなコードになるかを、保存する前に実際のページで見られます。</p>
         </div>
     </div>
 
-    <h2>プラグインの特長</h2>
+    <h2>SEO / GEO における強み</h2>
 
-    <ul>
-        <li>Article、NewsArticle、BlogPosting、WebPageの4種類のスキーマタイプに対応</li>
-        <li>投稿タイプ（post、page、カスタム投稿タイプ）ごとにスキーマタイプと出力内容を個別設定</li>
-        <li>BreadcrumbList構造化データの自動生成に対応</li>
-        <li>アーカイブページにCollectionPage等のスキーマを自動出力</li>
-        <li>管理画面は1ページ・5タブ構成でシンプルに設定を管理</li>
-        <li>4つのAJAXハンドラーによるスムーズな設定操作</li>
-        <li>外部HTTPリクエストなし、軽量で高速に動作</li>
-    </ul>
+    <p>GEO は、AI を使った検索や回答に、自分のサイトの情報を正しく伝えるための工夫のことです。このプラグインは、検索エンジンと AI の両方が読み取れる形で、次のことを伝えます。</p>
+
+    <h3>だれが書き、だれが発行しているか</h3>
+
+    <p>記事の著者を、名前だけでなく、写真・肩書・所属・専門分野・SNS の URL と一緒に伝えられます。発行者は、会社名・ロゴ・公式サイトの URL などを伝えられます。</p>
+
+    <h3>記事の内容</h3>
+
+    <p>題名・説明・画像・公開日・更新日・カテゴリー・タグは、WordPress に入っている内容からそのまま作ります。記事を直せば、構造化データも一緒に変わります。</p>
+
+    <h3>サイトの階層</h3>
+
+    <p>パンくずリストを出力すると、「ホーム › カテゴリー › 記事」のような道すじを伝えられます。</p>
+
+    <h3>余計なものを出さない</h3>
+
+    <p>パスワード付きの記事には何も出力しません。本文から作る内容には、ページに表示された文と画像だけを使うので、非表示にしたブロックや、会員だけに見せる部分は入りません。閉じたタブの中のように、開くと読める文は入ることがあるので、くわしい範囲は<a href="types.html">タイプ別の設定</a>で確かめてください。</p>
+
+    <p>テーマやほかのプラグインから同じ種類の構造化データが出ているときは、「出力の確認」で知らせます。</p>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>構造化データを入れても、検索順位が上がることや、検索結果に特別な表示が出ることは約束されません。どう表示するかは、検索エンジンが決めます。</p>
+    </div>
 
     <figure class="infographic">
-        <img src="images/infographics/overview-flow.png" alt="プラグイン概要フロー図">
-        <figcaption>Kashiwazaki SEO Schema Content Type Builder の全体フロー</figcaption>
+        <img src="images/infographics/overview-flow.png" alt="記事やページの内容から、プラグインが自動で構造化データを作り、検索エンジンや AI に届くまでの流れ">
+        <figcaption>記事やページの内容から構造化データを作り、検索エンジンや AI に伝えます</figcaption>
     </figure>
 
-    <h2>SEO・GEO（生成AI最適化）への効果</h2>
+    <h2>出力できる種類</h2>
 
-    <h3>リッチリザルトの実現</h3>
-    <p>本プラグインが出力するJSON-LD構造化データにより、Google検索結果にリッチリザルト（記事名、著者名、公開日など）が表示されるようになります。構造化データはArticle、NewsArticle、BlogPosting、WebPageの各スキーマに対応しており、コンテンツの種類に応じた正確なマークアップが可能です。</p>
-
-    <h3>投稿タイプ別の正確なスキーマ割り当て</h3>
-    <p>投稿タイプごとにスキーマタイプを個別設定できるため、ニュース記事にはNewsArticle、ブログ記事にはBlogPosting、固定ページにはWebPageといった正確なタイプ割り当てが実現します。これにより、検索エンジンがコンテンツの性質を正しく理解できます。</p>
-
-    <h3>サイト階層構造の可視化</h3>
-    <p>BreadcrumbList構造化データの自動出力により、検索エンジンがサイトの階層構造を正確に把握できます。検索結果にパンくずナビゲーションが表示され、ユーザーのサイト内回遊を促進します。</p>
-
-    <h3>生成AI（GEO）への対応</h3>
-    <p>構造化データから、AIがエンティティ情報（記事の著者、公開日、コンテンツタイプなど）を正確に抽出できるようになります。JSON-LDによる機械可読なデータ提供は、AI検索エンジンやLLMベースのシステムがコンテンツを正確に引用する際に重要な役割を果たします。</p>
-
-    <h2>目次（マニュアル構成）</h2>
+    <p>構造化データの種類を「タイプ」と呼びます。1 つの種類のページに出力するタイプは 1 つです。</p>
 
     <table>
         <thead>
             <tr>
-                <th style="width:35%;">ページ</th>
+                <th style="width:22%;">タイプ</th>
+                <th>向いているページ</th>
+                <th>選べるところ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Article</td>
+                <td>コラム・解説などの記事</td>
+                <td>投稿・固定ページ・カスタム投稿タイプ</td>
+            </tr>
+            <tr>
+                <td>NewsArticle</td>
+                <td>ニュース・お知らせ</td>
+                <td>投稿・固定ページ・カスタム投稿タイプ</td>
+            </tr>
+            <tr>
+                <td>BlogPosting</td>
+                <td>ブログの記事</td>
+                <td>投稿・固定ページ・カスタム投稿タイプ</td>
+            </tr>
+            <tr>
+                <td>WebPage</td>
+                <td>会社案内やお問い合わせなど、記事ではないページ</td>
+                <td>投稿・固定ページ・カスタム投稿タイプ</td>
+            </tr>
+            <tr>
+                <td>CollectionPage</td>
+                <td>記事が並んでいる一覧ページ</td>
+                <td>一覧ページ</td>
+            </tr>
+            <tr>
+                <td>ProfilePage</td>
+                <td>投稿者の紹介ページとして使っている、投稿者の一覧ページ</td>
+                <td>投稿者の一覧ページ</td>
+            </tr>
+            <tr>
+                <td>BreadcrumbList</td>
+                <td>上のどれかを出力しているページに、一緒に付ける</td>
+                <td>「パンくずリスト」のタブ</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>画面の地図</h2>
+
+    <p>設定画面は 1 つで、7 つのタブに分かれています。右上の「マニュアル」を押すと、開いているタブを説明しているページが開きます。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/05-tabs.png" alt="設定画面の上にある 7 つのタブと、右上のマニュアルへのリンク" class="lightbox-trigger">
+        <figcaption>設定画面の上に並ぶ 7 つのタブ</figcaption>
+    </figure>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:26%;">タブ</th>
+                <th>ここですること</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="schema-settings.html">出力するページ</a></td>
+                <td>どの種類のページに、どのタイプを出力するかを選びます。最初に開くタブです。</td>
+            </tr>
+            <tr>
+                <td><a href="roles.html">著者・発行者</a></td>
+                <td>著者・発行者・スポンサーを、個人にするか組織・会社にするかを選び、名前やロゴを入れます。</td>
+            </tr>
+            <tr>
+                <td><a href="persons.html">人物プロフィール</a></td>
+                <td>個人の写真・肩書・所属・SNS などを、1 人ずつ入れます。</td>
+            </tr>
+            <tr>
+                <td><a href="types.html">タイプ別の設定</a></td>
+                <td>Article・NewsArticle・BlogPosting・WebPage のそれぞれにだけある項目を決めます。</td>
+            </tr>
+            <tr>
+                <td><a href="breadcrumb.html">パンくずリスト</a></td>
+                <td>パンくずリストを出力するかを決めます。</td>
+            </tr>
+            <tr>
+                <td><a href="preview.html">出力の確認</a></td>
+                <td>ページを選んで、いまの設定でどんなコードになるかを見ます。</td>
+            </tr>
+            <tr>
+                <td><a href="other.html">その他</a></td>
+                <td>動作の記録、削除したときの扱い、設定を初期状態に戻す操作です。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>目次</h2>
+
+    <h3>はじめに</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:34%;">ページ</th>
                 <th>内容</th>
             </tr>
         </thead>
         <tbody>
             <tr>
                 <td><a href="index.html">概要</a></td>
-                <td>プラグインの機能概要、SEO/GEO効果、動作要件</td>
+                <td>できること、画面の地図、動作要件</td>
             </tr>
             <tr>
                 <td><a href="setup.html">インストール・初期設定</a></td>
-                <td>インストール手順、有効化、管理画面の基本操作</td>
+                <td>プラグインを入れてから、最初の出力を確かめるまで</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>タブごとの説明</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:34%;">ページ</th>
+                <th>内容</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="schema-settings.html">出力するページ</a></td>
+                <td>タイプの選び方、一覧ページ、自動で入る内容</td>
             </tr>
             <tr>
-                <td><a href="schema-settings.html">スキーマ設定</a></td>
-                <td>投稿タイプ別スキーマ設定、BreadcrumbList、アーカイブページ設定</td>
+                <td><a href="roles.html">著者・発行者</a></td>
+                <td>個人・組織・会社の選び方と、入れられる項目のすべて</td>
+            </tr>
+            <tr>
+                <td><a href="persons.html">人物プロフィール</a></td>
+                <td>1 人ずつ入れる 10 項目と、写真が無い人の扱い</td>
+            </tr>
+            <tr>
+                <td><a href="types.html">タイプ別の設定</a></td>
+                <td>タイプごとの項目と、1 つのタイプだけ著者などを変える方法</td>
+            </tr>
+            <tr>
+                <td><a href="breadcrumb.html">パンくずリスト</a></td>
+                <td>3 つの設定と、ページの種類ごとの道すじ</td>
+            </tr>
+            <tr>
+                <td><a href="preview.html">出力の確認</a></td>
+                <td>結果の見方と、画面に出る知らせの意味</td>
+            </tr>
+            <tr>
+                <td><a href="other.html">その他</a></td>
+                <td>動作の記録、削除、初期状態に戻す</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>困ったとき</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:34%;">ページ</th>
+                <th>内容</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="faq.html">よくある質問</a></td>
+                <td>よく聞かれることへの答え</td>
             </tr>
             <tr>
                 <td><a href="troubleshooting.html">トラブルシューティング</a></td>
-                <td>よくある問題と対処法、動作要件、技術仕様、アーキテクチャ</td>
+                <td>症状から、原因と対処を探す</td>
+            </tr>
+            <tr>
+                <td><a href="glossary.html">用語集</a></td>
+                <td>このマニュアルに出てくる言葉の意味</td>
             </tr>
         </tbody>
     </table>
@@ -115,7 +287,7 @@
     <table>
         <thead>
             <tr>
-                <th style="width:35%;">項目</th>
+                <th style="width:34%;">項目</th>
                 <th>要件</th>
             </tr>
         </thead>
@@ -126,18 +298,22 @@
             </tr>
             <tr>
                 <td>PHP</td>
-                <td>7.4 以上</td>
+                <td>7.2 以上</td>
             </tr>
             <tr>
-                <td>対応ブラウザ</td>
-                <td>Chrome、Firefox、Safari、Edge（最新版）</td>
+                <td>ブラウザー</td>
+                <td>Chrome・Firefox・Safari・Edge の新しい版（JavaScript をオンにしてください）</td>
+            </tr>
+            <tr>
+                <td>設定できる人</td>
+                <td>管理者</td>
             </tr>
         </tbody>
     </table>
 
     <div class="callout callout-tip">
-        <div class="callout-title">ヒント</div>
-        <p>インストール後すぐに使い始めたい場合は、<a href="setup.html">インストール・初期設定</a>ページに進んでください。</p>
+        <div class="callout-title">次に読むページ</div>
+        <p>はじめて使うときは、<a href="setup.html">インストール・初期設定</a>の順に進めてください。</p>
     </div>
 
     <nav class="page-nav">
@@ -147,7 +323,7 @@
 
     <footer class="manual-footer">
         <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.3</p>
+        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.4</p>
     </footer>
 </main>
 

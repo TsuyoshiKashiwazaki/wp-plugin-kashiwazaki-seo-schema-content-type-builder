@@ -1,32 +1,91 @@
-# 開発ツール
-gh_*/
-*.tar.gz
-*.zip
+# WordPress
+wp-config.php
+wp-content/uploads/
+wp-content/blogs.dir/
+wp-content/upgrade/
+wp-content/backup-db/
+wp-content/advanced-cache.php
+wp-content/wp-cache-config.php
+wp-content/cache/
+wp-content/cache/supercache/
 
-# 一時ファイル
-*.tmp
-*.temp
+# Plugin specific
+debug.txt
 *.log
-*.cache
 
-# OS固有
+# OS generated files
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
 
-# IDE
+# IDE files
 .vscode/
 .idea/
-*.code-workspace
+*.swp
+*.swo
 
-# WordPress
-wp-config-local.php
-*.sql
-*.sql.gz
-
-# Node modules (if any)
+# Node.js
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary files
+*.tmp
+*.temp
+
+# Development tools
+CLAUDE.md
+.claude/
+.codex
+.cursor/
+.aider*
+.copilot/
+.github/copilot/
+.playwright-mcp/
+.tmp/
+/-f
+/-t
+/-t.progress
+
+# Root level images and backups
+/*.png
+/*.jpg
+/*.jpeg
+/*.gif
+/*.bmp
+/*.md.bak
+*~
+
+# Dependencies (not distributed)
+/vendor/
+composer.json
+composer.lock
+package.json
 package-lock.json
 
-# Build files
-dist/
-build/
+# Build
+/build/
+/dist/
+
+# Tests
+test-*.js
+.phpunit.result.cache
+.phpunit.cache/
+
+# Working notes for the manual
+docs/.inventory.md
+
+# Archives and database dumps
+*.zip
+*.tar.gz
+*.sql
+*.sql.gz
+*.cache
+*.code-workspace
+wp-config-local.php
+gh_*/

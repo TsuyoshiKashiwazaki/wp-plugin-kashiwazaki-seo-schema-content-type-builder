@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人物プロフィール - Kashiwazaki SEO Schema Content Type Builder マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Schema Builder</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="schema-settings.html">出力するページ</a></li>
+        <li><a href="roles.html">著者・発行者</a></li>
+        <li class="active"><a href="persons.html">人物プロフィール</a></li>
+        <li><a href="types.html">タイプ別の設定</a></li>
+        <li><a href="breadcrumb.html">パンくずリスト</a></li>
+        <li><a href="preview.html">出力の確認</a></li>
+        <li><a href="other.html">その他</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>人物プロフィール</h1>
+
+    <p class="lead">著者・発行者・スポンサーで「個人」を選んだときに使う、1 人ずつの情報を入れるタブです。</p>
+
+    <p>1 人につき 1 回入れれば、その人が出てくるどのページでも使われます。どの項目も任意で、入れた項目だけが出力されます。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/30-persons-empty.png" alt="人物を選ぶ欄と、写真・肩書などの 10 項目が並んだ画面" class="lightbox-trigger">
+        <figcaption>人物を選んで、その人の情報を入れます</figcaption>
+    </figure>
+
+    <figure class="infographic">
+        <img src="images/infographics/persons.png" alt="1 人分のプロフィールを 1 回入れると、その人が書いたどの記事でも使われる">
+        <figcaption>1 回入れれば、どの記事でも使われます</figcaption>
+    </figure>
+
+    <h2>画面の地図</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:26%;">場所</th>
+                <th>あるもの</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>人物</td>
+                <td>情報を入れる人を選びます。</td>
+            </tr>
+            <tr>
+                <td>10 個の項目</td>
+                <td>選んだ人の写真・プロフィールページの URL・肩書・所属などです。</td>
+            </tr>
+            <tr>
+                <td>全員に共通</td>
+                <td>写真を入れていない人の扱いを決めます。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>人物を選ぶ</h2>
+
+    <p>投稿できる人・公開した記事がある人と、あなた自身が並びます。著者などに選んである人は、条件から外れても並びます。名前の横の「入力済み 9 / 10」は、10 項目のうち何項目を入れてあるかです。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/33-persons-select.png" alt="人物の欄で、山田 太郎（入力済み 9 / 10）を選んでいるところ" class="lightbox-trigger">
+        <figcaption>名前の横に、入れてある項目の数が出ます</figcaption>
+    </figure>
+
+    <ul>
+        <li>別の人を選ぶと、下の項目がその人の内容に変わります。入れかけの内容は、選び直しても消えません。</li>
+        <li>「変更を保存」を押すと、内容を変えた人の分が、まとめて保存されます。</li>
+    </ul>
+
+    <h3>名前を変える</h3>
+
+    <p>名前は、このタブでは変えられません。「名前を変える」を押すと、WordPress のユーザーの編集画面が新しいタブで開きます。「ブログ上の表示名」で選んだ名前が使われます。</p>
+
+    <h2>入れられる 10 項目</h2>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/31-persons-filled.png" alt="写真・プロフィールページの URL・肩書などを入れたところ" class="lightbox-trigger">
+        <figcaption>入力の例</figcaption>
+    </figure>
+
+    <h3>写真とページ</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:28%;">項目</th>
+                <th>入れるもの</th>
+                <th>空のとき</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>写真</td>
+                <td>本人だと分かる写真や似顔絵です。「画像を選ぶ」で選びます。</td>
+                <td>「写真を入れていない人」で決めた扱いになります。</td>
+            </tr>
+            <tr>
+                <td>プロフィールページの URL</td>
+                <td>この人を紹介しているページの URL です。</td>
+                <td>投稿者の一覧ページの URL を使います。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>仕事と経歴</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:28%;">項目</th>
+                <th>入れるもの</th>
+                <th style="width:30%;">例</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>肩書・職業</td>
+                <td>名前と一緒に見せている肩書や職業です。</td>
+                <td>編集者</td>
+            </tr>
+            <tr>
+                <td>所属</td>
+                <td>勤め先や所属している団体の名前です。</td>
+                <td>株式会社サンプルメディア</td>
+            </tr>
+            <tr>
+                <td>紹介文</td>
+                <td>経歴や専門を 1〜3 文で書きます。</td>
+                <td>編集の仕事を 10 年続けています。</td>
+            </tr>
+            <tr>
+                <td>専門分野</td>
+                <td>いくつかあるときは、カンマ（,）か読点（、）で区切ります。</td>
+                <td>SEO, Webマーケティング</td>
+            </tr>
+            <tr>
+                <td>出身校</td>
+                <td>いくつかあるときは、1 行に 1 校ずつ書きます。</td>
+                <td>〇〇大学</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>つながりと連絡先</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:28%;">項目</th>
+                <th>入れるもの</th>
+                <th style="width:30%;">例</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>SNS・ほかのプロフィールの URL</td>
+                <td>同じ人だと分かるページの URL です。1 行に 1 つずつ、いくつでも入れられます。</td>
+                <td style="overflow-wrap:anywhere;">https://x.com/example</td>
+            </tr>
+            <tr>
+                <td>住所</td>
+                <td>公開してよい範囲（都道府県や市区町村まで）だけを入れます。</td>
+                <td>東京都千代田区</td>
+            </tr>
+            <tr>
+                <td>電話番号</td>
+                <td>公開してよい番号だけを入れます。</td>
+                <td>+81-3-1234-5678</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="callout callout-tip">
+        <div class="callout-title">おすすめ</div>
+        <p>まずは写真・肩書・プロフィールページの URL・SNS の 4 つを入れると、だれが書いたかが伝わりやすくなります。</p>
+    </div>
+
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>住所と電話番号は、ページの HTML にそのまま入り、だれでも見られます。自宅の住所や個人の番号は入れないでください。著者にはいつも出ます。発行者・スポンサーにも出すかは、<a href="roles.html">著者・発行者</a>のタブで選びます。</p>
+    </div>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>ここに入れるのは、ページでも読者に見せている内容にします。画面に無い肩書や経歴を、構造化データだけに入れるのは避けてください。</p>
+    </div>
+
+    <h2>写真を入れていない人</h2>
+
+    <p>写真の欄が空の人を、どう扱うかを決めます。全員に共通です。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/32-persons-common.png" alt="写真を入れていない人の扱いを選ぶ欄" class="lightbox-trigger">
+        <figcaption>全員に共通の設定</figcaption>
+    </figure>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:42%;">選択肢</th>
+                <th>選ぶとどうなるか</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>WordPress のアバター（Gravatar）を使う</td>
+                <td>アバターの画像を使います。最初の値です。アバターを登録していない人には、人の形をした初期の絵が使われます。</td>
+            </tr>
+            <tr>
+                <td>写真を出力しない</td>
+                <td>写真を入れた人だけ、写真を出力します。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="callout callout-tip">
+        <div class="callout-title">おすすめ</div>
+        <p>アバターを登録していない人がいるサイトでは、「写真を出力しない」にすると、初期の絵が出るのを防げます。</p>
+    </div>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>WordPress の「設定」&gt;「ディスカッション」でアバターを表示しない設定にしているときは、どちらを選んでもアバターは使いません。</p>
+    </div>
+
+    <h2>この画面に出る文</h2>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/34-persons-error.png" alt="プロフィールページの URL に、URL ではない文字を入れて保存しようとしたところ" class="lightbox-trigger">
+        <figcaption>直してほしい項目には、赤い枠と説明が出ます</figcaption>
+    </figure>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:48%;">文</th>
+                <th>意味と、すること</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>URL は https:// から始まる形で入れてください。</td>
+                <td>URL として読めない文字が入っています。SNS の欄に「@example」のような名前だけを入れたときも出ます。ページの URL を入れてください。</td>
+            </tr>
+            <tr>
+                <td>画像の URL が正しくありません（ファイルの名前がありません）。</td>
+                <td>「https://example.com/2024/02/.png」のように、ファイルの名前が抜けている URL です。「画像を選ぶ」で選び直します。</td>
+            </tr>
+            <tr>
+                <td>この URL の画像を表示できません。URL を確かめてください。</td>
+                <td>入れた URL を、画像として読み込めませんでした。ファイルの名前がある URL なら、このままでも保存はできますが、画像が表示されない URL を出力することになります。「画像を選ぶ」で選び直すか、URL を直します。</td>
+            </tr>
+            <tr>
+                <td>この人の情報を変える権限がありません。</td>
+                <td>ログインしている人には、このユーザーを編集する権限がありません。権限のある管理者に頼んでください。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>よくある使い方</h2>
+
+    <h3>投稿者の一覧ページを、紹介ページとして出力する</h3>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>このタブで、写真・肩書・紹介文・SNS を入れます。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>「出力するページ」のタブで、「投稿者の一覧ページ」を「ProfilePage（その人の紹介ページ）」にします。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>「変更を保存」を押し、「出力の確認」の「一覧ページ」から投稿者の一覧ページを選んで確かめます。</p>
+        </div>
+    </div>
+
+    <nav class="page-nav">
+        <a href="roles.html" class="prev">&laquo; 著者・発行者</a>
+        <a href="types.html" class="next">タイプ別の設定 &raquo;</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

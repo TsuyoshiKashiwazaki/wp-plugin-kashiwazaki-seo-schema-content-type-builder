@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>よくある質問 - Kashiwazaki SEO Schema Content Type Builder マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Schema Builder</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="schema-settings.html">出力するページ</a></li>
+        <li><a href="roles.html">著者・発行者</a></li>
+        <li><a href="persons.html">人物プロフィール</a></li>
+        <li><a href="types.html">タイプ別の設定</a></li>
+        <li><a href="breadcrumb.html">パンくずリスト</a></li>
+        <li><a href="preview.html">出力の確認</a></li>
+        <li><a href="other.html">その他</a></li>
+        <li class="active"><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>よくある質問</h1>
+
+    <p class="lead">このプラグインについて、よく聞かれることをまとめました。</p>
+
+    <h2>はじめる前に</h2>
+
+    <h3>プラグインを入れただけで、構造化データは出ますか？</h3>
+
+    <p>いいえ。「出力するページ」のタブでタイプを選んで保存すると、出力が始まります。<a href="setup.html">インストール・初期設定</a>の順に進めてください。</p>
+
+    <h3>検索順位は上がりますか？</h3>
+
+    <p>約束はできません。構造化データは、ページの内容を検索エンジンや AI に正確に伝えるためのものです。順位を上げるための機能ではありません。</p>
+
+    <h3>検索結果に、写真や日付などが付いた特別な表示が必ず出ますか？</h3>
+
+    <p>必ず出るわけではありません。特別な表示（リッチリザルト）を出すかどうかは、検索エンジンが決めます。</p>
+
+    <figure class="infographic">
+        <img src="images/infographics/can-cannot.png" alt="構造化データにできることと、約束できないこと">
+        <figcaption>構造化データにできることと、約束できないこと</figcaption>
+    </figure>
+
+    <h3>ページの見た目は変わりますか？</h3>
+
+    <p>変わりません。構造化データは、画面に表示されない場所に入ります。</p>
+
+    <h3>外部のサービスに情報を送りますか？</h3>
+
+    <p>プラグインが自動で外部に送ることはありません。「出力の確認」で「Google のリッチリザルト テストを開く」か「Schema.org の検証ツールを開く」を押したときだけ、確かめているページの URL が、そのサービスに送られます。</p>
+
+    <h2>タイプの選び方</h2>
+
+    <h3>Article と BlogPosting は、どちらを選べばよいですか？</h3>
+
+    <p>どちらでも、記事として伝わります。日記や個人のブログなら BlogPosting、コラムや解説なら Article が合います。迷ったら Article にします。</p>
+
+    <h3>お知らせは NewsArticle でよいですか？</h3>
+
+    <p>ニュースや、会社からのお知らせに使えます。いつ読んでも役に立つ解説の記事には、Article が合います。</p>
+
+    <h3>1 つのページに、2 つのタイプを出せますか？</h3>
+
+    <p>出せません。1 つの種類のページに選べるタイプは 1 つです。パンくずリストだけは、一緒に出せます。</p>
+
+    <h3>商品・レシピ・よくある質問のタイプは出せますか？</h3>
+
+    <p>このプラグインでは出せません。それぞれに対応したプラグインを使ってください。</p>
+
+    <h3>記事ごとに、タイプや著者を変えられますか？</h3>
+
+    <p>タイプは、ページの種類ごとに決めます。記事ごとには変えられません。著者は、「記事の投稿者（記事ごとに変わる）」を選ぶと、記事ごとの投稿者になります。</p>
+
+    <p>もっと細かく変えたい開発者の方のために、出力する直前の内容を変えられるフィルターがあります。名前と使い方の例は、<a href="https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-schema-content-type-builder" target="_blank" rel="noopener">配布ページ（GitHub）</a>の説明にあります。</p>
+
+    <h3>トップページには、何が出力されますか？</h3>
+
+    <p>トップページに新しい投稿を並べているサイトでは、「一覧ページ」の表の「トップページ（新しい投稿の一覧）」で選んだ内容が出ます。固定ページをトップページにしているサイトでは、「固定ページ」に選んだタイプが出ます。</p>
+
+    <h2>著者と写真</h2>
+
+    <h3>著者の名前を変えるには、どうすればよいですか？</h3>
+
+    <p>「人物プロフィール」のタブで人を選び、「名前を変える」を押します。開いた画面の「ブログ上の表示名」で選んだ名前が使われます。</p>
+
+    <h3>著者の写真が、人の形をした絵になっています</h3>
+
+    <p>アバターを登録していない人に使われる、初期の絵です。「人物プロフィール」で写真を選ぶか、「写真を入れていない人」を「写真を出力しない」にします。</p>
+
+    <h3>電話番号や住所を入れても大丈夫ですか？</h3>
+
+    <p>入れた内容は、だれでも見られる場所に出ます。会社の代表番号など、公開してよいものだけを入れてください。どちらも任意なので、入れなくてもかまいません。</p>
+
+    <h2>ほかのプラグインとの組み合わせ</h2>
+
+    <h3>ほかの SEO プラグインと一緒に使えますか？</h3>
+
+    <p>使えます。ただし、同じ種類の構造化データが両方から出ると重なります。「出力の確認」でページを選ぶと、重なっているときに知らせが出ます。どちらか一方を止めてください。</p>
+
+    <h3>キャッシュのプラグインを使っています。注意することはありますか？</h3>
+
+    <p>設定を変えて保存したあとに、キャッシュを消してください。消すまでは、前の内容のページが表示されることがあります。</p>
+
+    <h2>止める・消す</h2>
+
+    <h3>プラグインを止めると、設定は消えますか？</h3>
+
+    <p>消えません。もう一度有効にすれば、同じ設定で動きます。削除したときも、最初の値のままなら設定は残ります。くわしくは<a href="other.html">その他</a>で説明しています。</p>
+
+    <h3>本文が丸ごと構造化データに入るのは困ります</h3>
+
+    <p>入るのは Article だけで、先頭の 5,000 文字までです。<a href="types.html">タイプ別の設定</a>で、本文を入れないようにできます。</p>
+
+    <nav class="page-nav">
+        <a href="other.html" class="prev">&laquo; その他</a>
+        <a href="troubleshooting.html" class="next">トラブルシューティング &raquo;</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

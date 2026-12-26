@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出力の確認 - Kashiwazaki SEO Schema Content Type Builder マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Schema Builder</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="schema-settings.html">出力するページ</a></li>
+        <li><a href="roles.html">著者・発行者</a></li>
+        <li><a href="persons.html">人物プロフィール</a></li>
+        <li><a href="types.html">タイプ別の設定</a></li>
+        <li><a href="breadcrumb.html">パンくずリスト</a></li>
+        <li class="active"><a href="preview.html">出力の確認</a></li>
+        <li><a href="other.html">その他</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>出力の確認</h1>
+
+    <p class="lead">ページを 1 つ選んで、いまの設定でどんなコードになるかと、公開中のページにいま何が入っているかを見るタブです。</p>
+
+    <p>保存する前の変更も入れて確かめられます。確かめるだけでは、設定は保存されません。サイトを見ている人の画面も変わりません。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/60-preview-start.png" alt="確かめるページを選ぶ欄と、ほかのページの URL を入れる欄" class="lightbox-trigger">
+        <figcaption>ページを選ぶか、URL を入れて確かめます</figcaption>
+    </figure>
+
+    <figure class="infographic">
+        <img src="images/infographics/preview-flow.png" alt="ページを選び、いまの設定での出力と実際のページを見比べて、直してから保存する">
+        <figcaption>保存する前に、2 つの結果を見比べます</figcaption>
+    </figure>
+
+    <h2>画面の地図</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:28%;">場所</th>
+                <th>あるもの</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>確かめるページ</td>
+                <td>サイトのページから 1 つを選びます。選ぶと、すぐに確かめます。</td>
+            </tr>
+            <tr>
+                <td>ほかのページの URL</td>
+                <td>一覧に無いページを、URL で確かめます。</td>
+            </tr>
+            <tr>
+                <td>いまの設定での出力</td>
+                <td>画面の設定で作ったコードと、気をつける点です。</td>
+            </tr>
+            <tr>
+                <td>実際のページ</td>
+                <td>公開中のページにいま入っている構造化データの表と、外部のテストへのボタンです。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>ページを選ぶ</h2>
+
+    <h3>確かめるページ</h3>
+
+    <p>ページの種類ごとに、新しい順に 5 ページまでと、一覧ページの見本が並びます。題名の無い記事は「（題名なし）」と出ます。選ぶと「確かめています。」と出て、数秒で結果に変わります。</p>
+
+    <p>このタブをはじめて開いたときは、一覧ができるまで「ページの一覧を読み込んでいます。」と出ます。読み込めなかったときは、「一覧を読み込み直す」を押します。</p>
+
+    <h3>ほかのページの URL</h3>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>確かめたいページの URL を、「https://」から貼り付けます。このサイトの中のページだけ使えます。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>「確かめる」を押します。Enter キーでも同じです。</p>
+        </div>
+    </div>
+
+    <p>確かめたあとにほかのタブで設定を変えると、このタブに戻ったときに、もう一度自動で確かめます。</p>
+
+    <h2>いまの設定での出力</h2>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/61-preview-expected.png" alt="選んだ記事の、いまの設定で作ったコード" class="lightbox-trigger">
+        <figcaption>いまの設定で作ったコード</figcaption>
+    </figure>
+
+    <p>いまの設定で作ったコードです。作るときは、ログインしていない人として扱います。会員制のプラグインなどで、ログインしているかどうかで記事の中身が変わるサイトでは、公開中のページと違うことがあるので、保存したあと、下の「実際のページ」も見てください。まだ保存していない変更があるときは、見出しの横に「まだ保存していない変更も入れています」と出ます。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/63-preview-unsaved.png" alt="見出しの横に、まだ保存していない変更も入れていますと出ているところ" class="lightbox-trigger">
+        <figcaption>保存していない変更があるときの表示</figcaption>
+    </figure>
+
+    <ul>
+        <li>「コードをコピー」を押すと、コードがコピーされ、ボタンが 2 秒ほど「コピーしました」に変わります。「コピーできませんでした」に変わったときは、コードを選んでコピーします。</li>
+        <li>気をつける点があるときは、コードの上に箇条書きで出ます。</li>
+        <li>出力しないページでは、コードの代わりに理由が出ます。</li>
+    </ul>
+
+    <h3>出力しない理由</h3>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/64-preview-none.png" alt="導入事例の記事に、この種類のページは出力しないになっていますと出ているところ" class="lightbox-trigger">
+        <figcaption>出力しないページでは、理由が出ます</figcaption>
+    </figure>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:46%;">文</th>
+                <th>意味と、すること</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>この種類のページは「出力しない」になっています。「出力するページ」で選べます。</td>
+                <td>「出力するページ」のタブで、この種類にタイプを選びます。</td>
+            </tr>
+            <tr>
+                <td>この一覧ページは「出力しない」になっています。「出力するページ」で選べます。</td>
+                <td>同じタブの「一覧ページ」の表で選びます。</td>
+            </tr>
+            <tr>
+                <td>公開していないページには出力しません。</td>
+                <td>下書き・予約・非公開のページです。公開すると出力されます。</td>
+            </tr>
+            <tr>
+                <td>メディアのページには出力しません。</td>
+                <td>画像などのファイルを表示するためのページです。どの設定でも出力しません。</td>
+            </tr>
+            <tr>
+                <td>パスワード付きのページには出力しません。</td>
+                <td>パスワードを外すと出力されます。</td>
+            </tr>
+            <tr>
+                <td>検索結果や 404 などのページには出力しません。</td>
+                <td>出力の対象にならないページです。</td>
+            </tr>
+            <tr>
+                <td>ほかのプログラムが出力を止めています。</td>
+                <td>テーマやほかのプラグインが、このページの出力を止めています。</td>
+            </tr>
+            <tr>
+                <td>テーマかほかのプラグインが、このプラグインの出力を止めています。</td>
+                <td>テーマやほかのプラグインを 1 つずつ止めて、原因を探します。</td>
+            </tr>
+            <tr>
+                <td>JSON にできなかったので、出力しませんでした。</td>
+                <td>記事に、読み取れない文字が入っています。題名・抜粋・本文を見直します。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>気をつける点</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:46%;">文</th>
+                <th>意味と、すること</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>アイキャッチ画像も、構造化データに使える本文の画像も無いので、画像は出力されません。</td>
+                <td>記事にアイキャッチ画像を付けると、画像も出力されます。</td>
+            </tr>
+            <tr>
+                <td>本文に、ページにそのまま表示された文がないので、本文から作る内容は出力されません。ショートコードや、表示するときに中身が決まるブロックが表示した文は、使いません。「抜粋」を書くと、説明として出力されます。</td>
+                <td>画像だけの記事、ショートコードなどだけで作った記事と、ログインしていない人には本文を見せないページで出ます。記事の編集画面で「抜粋」を書きます。</td>
+            </tr>
+            <tr>
+                <td>このページでは、本文がページに表示されたかを確かめられなかったので、本文から作る内容は出力されません。テーマかほかのプラグインが、ページの内容をためずに送っています。「抜粋」を書くと、説明として出力されます。</td>
+                <td>テーマやほかのプラグインが、ページを表示しながら、少しずつブラウザーに送っているサイトで出ます。記事の編集画面で「抜粋」と「アイキャッチ画像」を付けると、説明と画像は出力されます。</td>
+            </tr>
+            <tr>
+                <td>（役割）の人物が選ばれていないか、もう登録されていないので、（役割）は出力されません。</td>
+                <td>「著者・発行者」のタブで、人物を選び直します。</td>
+            </tr>
+            <tr>
+                <td>（役割）の名前が空なので、（役割）は出力されません。</td>
+                <td>「著者・発行者」のタブで、名前を入れます。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>実際のページ</h2>
+
+    <p>公開中のページを、ログインしていない人と同じように開いて調べます（サイト全体にパスワードが掛かっているときは、ログインしたまま開きます）。保存していない変更が無いときは、上の「いまの設定での出力」ともくらべて、違うときに知らせます。一覧の中の記事の並びは、開くたびに変わることがあるので、くらべません。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/62-preview-live.png" alt="実際のページに Article が 1 つあり、このプラグインが出していると書かれた表" class="lightbox-trigger">
+        <figcaption>公開中のページに入っている構造化データ</figcaption>
+    </figure>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:26%;">列</th>
+                <th>意味</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>タイプ</td>
+                <td>構造化データの種類です。コードが壊れていて読めないときは「読み取れないコード」と出ます。</td>
+            </tr>
+            <tr>
+                <td>名前</td>
+                <td>その構造化データに入っている題名や名前です。</td>
+            </tr>
+            <tr>
+                <td>出しているもの</td>
+                <td>「このプラグイン」か「テーマか、ほかのプラグイン」のどちらかです。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>実際のページで出る知らせ</h3>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/65-preview-duplicate.png" alt="記事の構造化データが、ほかのプラグインからも出ているという知らせ" class="lightbox-trigger">
+        <figcaption>同じ種類が重なっているときの知らせ</figcaption>
+    </figure>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:46%;">文</th>
+                <th>意味と、すること</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>（種類）の構造化データが、テーマかほかのプラグインからも出ています。…</td>
+                <td>同じ種類が 2 つ出ています。続きの文に書かれているとおり、どちらか一方を止めます。</td>
+            </tr>
+            <tr>
+                <td>このページには、いまの設定がまだ反映されていません。キャッシュのプラグインやサーバーのキャッシュを消してから、もう一度確かめてください。</td>
+                <td>公開中のページが、いまの設定で作ったコードと違います。たいていは、保存する前のページがキャッシュに残っているので、キャッシュを消します。消しても出るときは、ログインしているかどうかで、記事の中身が変わっていることがあります。検索エンジンが受け取るのは公開中のページのほうなので、ログアウトした画面で、ブラウザーの「ページのソースを表示」で確かめてください。</td>
+            </tr>
+            <tr>
+                <td>構造化データは入っていません。</td>
+                <td>ページに構造化データがありません。「出力しない」のページなら、これで正しい状態です。</td>
+            </tr>
+            <tr>
+                <td>別の URL に転送されます: …</td>
+                <td>入れた URL から、書かれている URL に移ります。結果は、移った先のページのものです。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>SEO のプラグインには、WebSite や Organization など、別の種類の構造化データを出すものがあります。種類が違えば、重なりではありません。</p>
+    </div>
+
+    <h3>外部のテスト</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:40%;">ボタン</th>
+                <th>押すとどうなるか</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Google のリッチリザルト テストを開く</td>
+                <td>Google のテストの画面が、新しいタブで開きます。このページが Google の検索結果の特別な表示に対応しているかを調べられます。</td>
+            </tr>
+            <tr>
+                <td>Schema.org の検証ツールを開く</td>
+                <td>Schema.org の検証ツールが、新しいタブで開きます。書き方に誤りが無いかを調べられます。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>ボタンを押すと、確かめているページの URL が、それぞれのサービスに送られます。インターネットに公開しているページだけ調べられます。</p>
+
+    <h2>確かめられないとき</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:46%;">文</th>
+                <th>意味と、すること</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>ページを選ぶか、URL を入れてください。</td>
+                <td>何も選ばずに「確かめる」を押しています。ページを選ぶか、URL を入れます。</td>
+            </tr>
+            <tr>
+                <td>このサイトの中の URL を入れてください。</td>
+                <td>ほかのサイトの URL は確かめられません。</td>
+            </tr>
+            <tr>
+                <td>URL は https:// から始まる形で入れてください。</td>
+                <td>URL の最初から貼り付けます。</td>
+            </tr>
+            <tr>
+                <td>URL の形が正しくありません。</td>
+                <td>URL の途中が抜けていないかを見ます。</td>
+            </tr>
+            <tr>
+                <td>ページとこの管理画面で、ドメインか「http」「https」が違うので、ここでは読み込めません。下のボタンから確かめてください。</td>
+                <td>サイトと管理画面の住所が違うサイトです。「外部のテスト」のボタンを使います。</td>
+            </tr>
+            <tr>
+                <td>このページは、別のサイトへ転送されます。いまの設定での出力は確かめられません。</td>
+                <td>開くと、ほかのサイトへ移るページです。設定が外へ送られないように、確かめるのをやめています。</td>
+            </tr>
+            <tr>
+                <td>このページからは、いまの設定での出力を受け取れませんでした。「変更を保存」を押してから、下の「実際のページ」で確かめてください。</td>
+                <td>保存してから、「実際のページ」の表を見ます。</td>
+            </tr>
+            <tr>
+                <td>ページを読み込めませんでした。</td>
+                <td>ページが開けません。かっこの中に番号が出たときは、ページ側の誤り（404 など）です。ブラウザーで開けるかを確かめます。</td>
+            </tr>
+            <tr>
+                <td>直してほしい項目があるので、まだ確かめられません。</td>
+                <td>入力の誤りがあります。赤い枠の項目が開くので、直してからもう一度確かめます。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>よくある使い方</h2>
+
+    <h3>著者を変えるとどうなるかを、保存する前に見る</h3>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>「確かめるページ」で記事を 1 つ選びます。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>「著者・発行者」のタブで、著者を変えます。保存はしません。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>「出力の確認」に戻ると、新しい著者でコードが作り直されています。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-body">
+            <p>よければ「変更を保存」を押します。やめるときは、保存せずに画面を読み込み直します。</p>
+        </div>
+    </div>
+
+    <nav class="page-nav">
+        <a href="breadcrumb.html" class="prev">&laquo; パンくずリスト</a>
+        <a href="other.html" class="next">その他 &raquo;</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>その他 - Kashiwazaki SEO Schema Content Type Builder マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Schema Builder</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="schema-settings.html">出力するページ</a></li>
+        <li><a href="roles.html">著者・発行者</a></li>
+        <li><a href="persons.html">人物プロフィール</a></li>
+        <li><a href="types.html">タイプ別の設定</a></li>
+        <li><a href="breadcrumb.html">パンくずリスト</a></li>
+        <li><a href="preview.html">出力の確認</a></li>
+        <li class="active"><a href="other.html">その他</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>その他</h1>
+
+    <p class="lead">動作の記録、プラグインを削除したときの扱い、設定を初期状態に戻す操作をまとめたタブです。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/70-other.png" alt="動作の記録・プラグインを削除したとき・設定を初期状態に戻すの 3 つが並んだ画面" class="lightbox-trigger">
+        <figcaption>ふだんは、変える必要がありません</figcaption>
+    </figure>
+
+    <h2>画面の地図</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:32%;">場所</th>
+                <th>すること</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>動作の記録</td>
+                <td>出力されない原因を調べるときに、記録を残します。</td>
+            </tr>
+            <tr>
+                <td>プラグインを削除したとき</td>
+                <td>削除したときに、設定も消すかどうかを決めます。</td>
+            </tr>
+            <tr>
+                <td>設定を初期状態に戻す</td>
+                <td>この画面の設定を、すべて消します。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>動作の記録</h2>
+
+    <p>「どのページに何を出力したかを、サーバーのエラーログに書く」をオンにすると、ページが表示されるたびに 1 行ずつ記録します。最初の値はオフです。</p>
+
+    <p>記録されるのは、次のような文です。出力しなかったときは、その理由が書かれます。</p>
+
+    <pre><code>Kashiwazaki SEO Schema Content Type Builder: /structured-data/ Article を出力しました。
+Kashiwazaki SEO Schema Content Type Builder: /vip/ パスワード付きのページには出力しません。</code></pre>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>オンにして、「変更を保存」を押します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>調べたいページを、ブラウザーで開きます。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>サーバーのエラーログを見ます。見る場所は、サーバー会社の管理画面やマニュアルで確かめてください。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-body">
+            <p>調べ終わったら、オフに戻して保存します。</p>
+        </div>
+    </div>
+
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>オンのままにすると、アクセスのたびに記録が増えます。調べ終わったら、必ずオフに戻してください。</p>
+    </div>
+
+    <div class="callout callout-tip">
+        <div class="callout-title">おすすめ</div>
+        <p>ほとんどの原因は、記録を取らなくても<a href="preview.html">出力の確認</a>で分かります。先にそちらを見てください。</p>
+    </div>
+
+    <h2>プラグインを削除したとき</h2>
+
+    <p>「設定・人物プロフィール・記事に入れた分野も消す」をオンにして保存しておくと、プラグインの一覧で「削除」したときに、設定と人物プロフィールと、記事の編集画面で入れた「記事の分野」も一緒に消えます。最初の値はオフです。</p>
+
+    <figure class="infographic">
+        <img src="images/infographics/data-keep.png" alt="無効化と削除では設定も人物プロフィールも残り、初期状態に戻すと設定が消える">
+        <figcaption>最初の値のときに、残るものと消えるもの</figcaption>
+    </figure>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:52%;">操作</th>
+                <th>設定</th>
+                <th>人物プロフィール</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>無効化する</td>
+                <td>残る</td>
+                <td>残る</td>
+            </tr>
+            <tr>
+                <td>削除する（オフのまま）</td>
+                <td>残る</td>
+                <td>残る</td>
+            </tr>
+            <tr>
+                <td>削除する（オンにしている）</td>
+                <td>消える</td>
+                <td>消える</td>
+            </tr>
+            <tr>
+                <td>新しい版に入れ替える</td>
+                <td>残る</td>
+                <td>残る</td>
+            </tr>
+            <tr>
+                <td>「初期状態に戻す」を押す</td>
+                <td>消える</td>
+                <td>残る</td>
+            </tr>
+            <tr>
+                <td>「人物プロフィールも消す」を選んで、「初期状態に戻す」を押す</td>
+                <td>消える</td>
+                <td>消える</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>記事の編集画面で入れた「記事の分野」が消えるのは、オンにしてプラグインを削除したときだけです。「初期状態に戻す」を押しても残ります。</p>
+
+    <div class="callout callout-tip">
+        <div class="callout-title">おすすめ</div>
+        <p>入れ直すかもしれないときは、オフのままにします。もう使わないと決めてから、オンにして保存し、削除します。</p>
+    </div>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>1 つの WordPress で複数のサイトを運営しているとき（マルチサイト）は、人物プロフィールを全サイトで共有しています。プラグインを削除しても、設定を残すサイトが 1 つでもあれば、人物プロフィールは消えません。</p>
+    </div>
+
+    <h2>設定を初期状態に戻す</h2>
+
+    <p>この画面の設定をすべて消して、入れたばかりのときと同じ状態に戻します。どのページにも出力しなくなります。</p>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>人物プロフィールも消したいときは、「人物プロフィールも消す」にチェックを入れます。入れなければ、保存してある人物プロフィールは残ります。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>「初期状態に戻す」を押します。確認の窓が出ます。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>「OK」を押すと、すぐに消えて、「設定を初期状態に戻しました。」と出ます。「変更を保存」を押す必要はありません。やめるときは「キャンセル」を押します。</p>
+        </div>
+    </div>
+
+    <p>以前の画面で、著者・発行者・スポンサーの欄に入れた人の肩書などは、人物プロフィールに移してから消します。「人物プロフィールも消す」を選ばなければ、残ります。ただし、その欄に入れた住所と電話番号は、移しません（人物プロフィールに移すと、著者の情報としてページに出るようになるためです）。設定と一緒に消えるので、使うときは、先に控えておきます。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/71-other-confirm.png" alt="すべての設定を消します。元には戻せません。よろしいですか？と聞く確認の窓" class="lightbox-trigger">
+        <figcaption>「OK」を押すまでは、何も消えません</figcaption>
+    </figure>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/72-other-done.png" alt="設定を初期状態に戻しましたと出ているところ" class="lightbox-trigger">
+        <figcaption>初期状態に戻ったときの表示</figcaption>
+    </figure>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:52%;">確認の窓の文</th>
+                <th>消えるもの</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>すべての設定を消します。元には戻せません。よろしいですか？</td>
+                <td>設定だけが消えます。保存してある人物プロフィールは残ります。</td>
+            </tr>
+            <tr>
+                <td>すべての設定と、このサイトの全員の人物プロフィールを消します。元には戻せません。よろしいですか？</td>
+                <td>設定と、このサイトにいる人の人物プロフィールが消えます。著者・発行者・スポンサーに選んでいる人と、あなたの分も消えます。</td>
+            </tr>
+            <tr>
+                <td>すべての設定と、あなたが編集できる人の人物プロフィールを消します。元には戻せません。よろしいですか？</td>
+                <td>ほかの人のプロフィールを編集する権限が無いときの文です。権限が無い人の分は残り、消したあとに「編集する権限が無い人の人物プロフィールは、残しています。」と出ます。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>次の文が、間に加わることがあります。</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:52%;">加わる文</th>
+                <th>意味と、すること</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>〇〇 さんの肩書など、以前の画面で著者・発行者・スポンサーの欄に入れた内容も消えます（残すときは、編集する権限のある管理者が、先に「変更を保存」を押します）。</td>
+                <td>あなたには、その人の情報を変える権限がありません。人物プロフィールに移せないので、このまま消えます。残したいときは「キャンセル」を押し、権限のある管理者に「変更を保存」を押してもらいます。</td>
+            </tr>
+            <tr>
+                <td>人物プロフィールに入力して、まだ保存していない内容も消えます。</td>
+                <td>「人物プロフィールも消す」を選んでいなくて、「人物プロフィール」のタブに、まだ保存していない入力があるときに出ます。残したいときは「キャンセル」を押し、先に「変更を保存」を押します。</td>
+            </tr>
+            <tr>
+                <td>著者・発行者・スポンサーに選んでいる人と、あなたの分も消えます。</td>
+                <td>1 つの WordPress で複数のサイトを運営しているとき（マルチサイト）に、「人物プロフィールも消す」を選ぶと、全員の人物プロフィールを編集できる人の窓に出ます。このサイトに入っていない人でも、著者・発行者・スポンサーに選んでいる人と、いま操作しているあなたの分は消えます。</td>
+            </tr>
+            <tr>
+                <td>ほかのサイトにも入っている人の分は、ほかのサイトからも消えます。</td>
+                <td>これも、マルチサイトで「人物プロフィールも消す」を選んだときに出ます。人物プロフィールは全サイトで共有しているので、ほかのサイトにも入っている人の分は、そちらでも消えます。ほかのサイトだけにいて、著者などに選んでいない人の分は残ります。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>消した内容は、元に戻せません。必要な内容は、先に控えておいてください。</p>
+    </div>
+
+    <nav class="page-nav">
+        <a href="preview.html" class="prev">&laquo; 出力の確認</a>
+        <a href="faq.html" class="next">よくある質問 &raquo;</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用語集 - Kashiwazaki SEO Schema Content Type Builder マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Schema Builder</h2>
+        <span class="version">v1.0.4</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="schema-settings.html">出力するページ</a></li>
+        <li><a href="roles.html">著者・発行者</a></li>
+        <li><a href="persons.html">人物プロフィール</a></li>
+        <li><a href="types.html">タイプ別の設定</a></li>
+        <li><a href="breadcrumb.html">パンくずリスト</a></li>
+        <li><a href="preview.html">出力の確認</a></li>
+        <li><a href="other.html">その他</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li class="active"><a href="glossary.html">用語集</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>用語集</h1>
+
+    <p class="lead">設定画面とこのマニュアルに出てくる言葉を、短く説明します。</p>
+
+    <figure class="infographic">
+        <img src="images/infographics/glossary.png" alt="schema.org と JSON-LD の決まりに沿って構造化データを書き、検索結果ではリッチリザルトとして使われることがある">
+        <figcaption>用語どうしの関係</figcaption>
+    </figure>
+
+    <h2>構造化データの言葉</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:26%;">用語</th>
+                <th>意味</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>構造化データ</td>
+                <td>ページの中身を、検索エンジンや AI が読み取れる決まった形で書いたものです。</td>
+            </tr>
+            <tr>
+                <td>JSON-LD</td>
+                <td>構造化データの書き方の 1 つです。このプラグインは、この形で出力します。</td>
+            </tr>
+            <tr>
+                <td>schema.org</td>
+                <td>構造化データで使う言葉（タイプや項目の名前）を決めている、世界共通の決まりです。</td>
+            </tr>
+            <tr>
+                <td>タイプ</td>
+                <td>構造化データの種類です。Article や WebPage などがあります。</td>
+            </tr>
+            <tr>
+                <td>項目</td>
+                <td>タイプの中に入れる、題名・日付・著者などの 1 つずつの情報です。画面では、日本語の名前の下か横に、英字の名前が出ています。</td>
+            </tr>
+            <tr>
+                <td>リッチリザルト</td>
+                <td>検索結果に、写真や日付などが付いて出る特別な表示です。出すかどうかは検索エンジンが決めます。</td>
+            </tr>
+            <tr>
+                <td>GEO</td>
+                <td>AI を使った検索や回答に、自分のサイトの情報を正しく伝えるための工夫です。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>タイプの名前</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:26%;">用語</th>
+                <th>意味</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Article</td>
+                <td>記事です。コラムや解説などに使います。</td>
+            </tr>
+            <tr>
+                <td>NewsArticle</td>
+                <td>ニュースの記事です。</td>
+            </tr>
+            <tr>
+                <td>BlogPosting</td>
+                <td>ブログの記事です。</td>
+            </tr>
+            <tr>
+                <td>WebPage</td>
+                <td>記事ではない、ふつうのページです。</td>
+            </tr>
+            <tr>
+                <td>CollectionPage</td>
+                <td>記事などが並んでいる一覧のページです。</td>
+            </tr>
+            <tr>
+                <td>ProfilePage</td>
+                <td>1 人の人を紹介しているページです。</td>
+            </tr>
+            <tr>
+                <td>BreadcrumbList</td>
+                <td>パンくずリストです。トップページからそのページまでの道すじを表します。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>人と組織の言葉</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:34%;">用語</th>
+                <th>意味</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>著者（author）</td>
+                <td>記事を書いた人や組織です。</td>
+            </tr>
+            <tr>
+                <td>発行者（publisher）</td>
+                <td>記事を出している会社や団体、人です。ふつうはサイトの運営者です。</td>
+            </tr>
+            <tr>
+                <td>スポンサー（sponsor）</td>
+                <td>記事やサイトの費用を出している会社や人です。</td>
+            </tr>
+            <tr>
+                <td>個人（Person）</td>
+                <td>1 人の人を表すタイプです。</td>
+            </tr>
+            <tr>
+                <td>組織（Organization）</td>
+                <td>団体・編集部・会社など、集まりを表すタイプです。</td>
+            </tr>
+            <tr>
+                <td>会社（Corporation）</td>
+                <td>組織のうち、会社を表すタイプです。</td>
+            </tr>
+            <tr>
+                <td>SNS・公式ページの URL（sameAs）</td>
+                <td>同じ人・同じ組織だと分かる、ほかのページの URL です。</td>
+            </tr>
+            <tr>
+                <td>法人番号</td>
+                <td>日本の会社や団体に、国税庁が 1 つずつ付けている 13 桁の番号です。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>WordPress の言葉</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:34%;">用語</th>
+                <th>意味</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>投稿・固定ページ</td>
+                <td>投稿は、日付で並ぶ記事です。固定ページは、会社案内やお問い合わせのような 1 枚のページです。</td>
+            </tr>
+            <tr>
+                <td>カスタム投稿タイプ</td>
+                <td>テーマやプラグインで増やした、ページの種類です。お知らせや導入事例などがあります。</td>
+            </tr>
+            <tr>
+                <td>分類</td>
+                <td>記事を分けるための仕組みです。カテゴリーとタグも、分類の 1 つです。</td>
+            </tr>
+            <tr>
+                <td>一覧ページ</td>
+                <td>カテゴリーや日付などで、記事が並ぶページです。アーカイブとも呼ばれます。</td>
+            </tr>
+            <tr>
+                <td>アイキャッチ画像</td>
+                <td>記事を代表する画像です。記事の編集画面で選びます。</td>
+            </tr>
+            <tr>
+                <td>抜粋</td>
+                <td>記事を短くまとめた文です。記事の編集画面で書きます。</td>
+            </tr>
+            <tr>
+                <td>ブログ上の表示名</td>
+                <td>ユーザーごとに決められる、サイトに見せる名前です。</td>
+            </tr>
+            <tr>
+                <td>アバター（Gravatar）</td>
+                <td>ユーザーを表す小さな画像です。Gravatar というサービスに登録した画像が使われます。</td>
+            </tr>
+            <tr>
+                <td>ショートコード</td>
+                <td>[ ] で囲んだ短い文字を記事に書くと、決まった内容に置き換わる仕組みです。</td>
+            </tr>
+            <tr>
+                <td>同期パターン</td>
+                <td>1 か所を直すと、使っているすべての記事で内容が変わるブロックのまとまりです。以前は「再利用ブロック」と呼ばれていました。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>そのほかの言葉</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:34%;">用語</th>
+                <th>意味</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>キャッシュ</td>
+                <td>一度作ったページを取っておき、次から早く見せる仕組みです。設定を変えても、消すまでは前のページが出ることがあります。</td>
+            </tr>
+            <tr>
+                <td>CSS のセレクター</td>
+                <td>ページの中の場所を指定する書き方です。h1 は、いちばん大きな見出しを指します。</td>
+            </tr>
+            <tr>
+                <td>エラーログ</td>
+                <td>サーバーが、起きたことを書き残しているファイルです。</td>
+            </tr>
+            <tr>
+                <td>404</td>
+                <td>ページが見つからなかったことを表す番号です。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <nav class="page-nav">
+        <a href="troubleshooting.html" class="prev">&laquo; トラブルシューティング</a>
+        <span></span>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Schema Content Type Builder v1.0.4</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>
